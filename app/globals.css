@@ -1707,6 +1707,56 @@ kbd {
   font-size: 13px;
 }
 
+/* buscar un nombre en el reparto */
+.buscar {
+  margin: 0 0 22px;
+  max-width: 68ch;
+}
+.buscar__rotulo {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.buscar__campo {
+  font-size: 17px;
+}
+.buscar__estado {
+  margin: 8px 0 0;
+  min-height: 1.4em;
+  font-size: 14px;
+}
+.buscar__estado:empty {
+  min-height: 0;
+  margin: 0;
+}
+.buscar__hallados {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.buscar__hallado {
+  background: var(--ink-2);
+  padding-top: 11px;
+}
+.buscar__hallado + .buscar__hallado {
+  border-top: 1px solid var(--line);
+}
+.buscar__nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 0 14px;
+}
+.buscar__cuantos {
+  margin-left: auto;
+  font-size: 13px;
+}
+
 .reparto {
   border: 1px solid var(--line);
   border-radius: var(--radio);

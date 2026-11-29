@@ -62,3 +62,74 @@ export function recurrentes(minimo = 3): Recurrente[] {
     .map(([actor, ids]) => ({ actor, personaje: personaje.get(actor) ?? "", capitulos: ids.length, ids }))
     .sort((a, b) => b.capitulos - a.capitulos || a.actor.localeCompare(b.actor, "es"));
 }
+
+/**
+ * Un texto como se compara en la búsqueda: sin acentos, sin apóstrofos, en
+ * minúscula y con los espacios de a uno. Así "delia" encuentra a D'Elía y
+ * "galvan" a Galván, que es como se escribe en un teléfono.
+ */
+export function plano(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/['’´`]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export type Hallado = {
+  actor: string;
+  /** los personajes con que figura, sin repetir, en orden de emisión */
+  personajes: string[];
+  /** los capítulos donde aparece, en orden de emisión */
+  ids: string[];
+};
+
+export type Busqueda = { hallados: Hallado[]; total: number };
+
+/** Lo mínimo que hay que escribir para que la búsqueda arranque. */
+export const LETRAS_PARA_BUSCAR = 2;
+
+/**
+ * Busca un nombre en el reparto entero: el del actor o el de cualquiera de
+ * sus personajes. Cada palabra escrita tiene que estar en alguno de los dos
+ * (en cualquier orden: "rissi claudio" sirve). Primero van los que empiezan
+ * con lo escrito, después los que más capítulos tienen. Devuelve hasta
+ * `maximo` y cuántos había en total, para poder decir que hay más.
+ */
+export function buscarEnReparto(texto: string, maximo = 8): Busqueda {
+  const consulta = plano(texto);
+  if (consulta.replace(/ /g, "").length < LETRAS_PARA_BUSCAR) return { hallados: [], total: 0 };
+  const palabras = consulta.split(" ");
+
+  const fichas = new Map<string, Hallado>();
+  for (const id of episodios.map((e) => e.id)) {
+    const r = repartoDe(id);
+    const anotar = (actor: string, personaje: string) => {
+      const f = fichas.get(actor) ?? { actor, personajes: [], ids: [] };
+      if (!f.ids.includes(id)) f.ids.push(id);
+      if (personaje && !f.personajes.includes(personaje)) f.personajes.push(personaje);
+      fichas.set(actor, f);
+    };
+    for (const i of r.invitados) anotar(i.actor, i.personaje);
+    for (const a of r.tambien) anotar(a, "");
+  }
+
+  const puntuados: { f: Hallado; empieza: boolean }[] = [];
+  for (const f of fichas.values()) {
+    const actor = plano(f.actor);
+    const todo = [actor, ...f.personajes.map(plano)].join(" | ");
+    if (!palabras.every((p) => todo.includes(p))) continue;
+    const empieza =
+      actor.startsWith(consulta) || actor.split(" ").some((w) => w.startsWith(palabras[0]));
+    puntuados.push({ f, empieza });
+  }
+  puntuados.sort(
+    (a, b) =>
+      Number(b.empieza) - Number(a.empieza) ||
+      b.f.ids.length - a.f.ids.length ||
+      a.f.actor.localeCompare(b.f.actor, "es"),
+  );
+  return { hallados: puntuados.slice(0, maximo).map((p) => p.f), total: puntuados.length };
+}

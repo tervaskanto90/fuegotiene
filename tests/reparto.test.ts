@@ -88,3 +88,40 @@ test("recurrentes() dice en qué capítulos aparece cada cara, en orden de emisi
     ["Fernando Sureda", "Jorge D'Elía", "Juan Carlos Ricci", "Pasta Dioguardi"],
   );
 });
+
+test("buscarEnReparto() encuentra sin acentos, por personaje y en cualquier orden", async () => {
+  const { buscarEnReparto, plano } = await import("../lib/reparto.ts");
+  assert.equal(plano("  Jorge  D'Elía "), "jorge delia");
+
+  // Sin acento ni apóstrofo, como se escribe en un teléfono.
+  const delia = buscarEnReparto("delia");
+  assert.ok(delia.hallados.some((h) => h.actor === "Jorge D'Elía"));
+  // Por el personaje: Bernardo Galván es de Claudio Rissi en el 1x01.
+  const galvan = buscarEnReparto("galvan");
+  const rissi = galvan.hallados.find((h) => h.actor === "Claudio Rissi");
+  assert.ok(rissi, "no encontró a Claudio Rissi por su personaje");
+  assert.ok(rissi.personajes.includes("Bernardo Galván"));
+  assert.ok(rissi.ids.includes("s01e01"));
+  // Las palabras en cualquier orden.
+  assert.ok(buscarEnReparto("rissi claudio").hallados.some((h) => h.actor === "Claudio Rissi"));
+
+  // Una letra no busca; algo que no está no trae nada.
+  assert.deepEqual(buscarEnReparto("r"), { hallados: [], total: 0 });
+  assert.equal(buscarEnReparto("zzqxw").total, 0);
+
+  // Con muchos resultados corta en el máximo y dice cuántos había.
+  const muchos = buscarEnReparto("an", 5);
+  assert.equal(muchos.hallados.length, 5);
+  assert.ok(muchos.total > 5);
+
+  // Cada hallado figura de verdad en los capítulos que dice, sin repetirlos.
+  for (const h of muchos.hallados) {
+    assert.equal(new Set(h.ids).size, h.ids.length);
+    for (const id of h.ids) {
+      const nombres = [...datos[id].invitados.map((i) => i.actor), ...datos[id].tambien];
+      assert.ok(nombres.includes(h.actor), `${h.actor} no está en ${id}`);
+    }
+  }
+  // Los que más vuelven van arriba entre los que empiezan igual: Ricci.
+  assert.equal(buscarEnReparto("ricci").hallados[0].actor, "Juan Carlos Ricci");
+});

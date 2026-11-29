@@ -1,5 +1,6 @@
 import { codigo, episodios } from "@/lib/episodes";
 import Link from "next/link";
+import BuscarReparto from "@/components/BuscarReparto";
 import DondeAparece from "@/components/DondeAparece";
 import { recurrentes, repartoDe, totalDeNombres } from "@/lib/reparto";
 
@@ -50,8 +51,10 @@ export default function Reparto() {
         </h2>
         <p className="seccion__bajada">
           Tocá un capítulo para abrirlo. Primero van los que tienen papel con nombre y después el resto del reparto,
-          que en esta serie es larguísimo: hay capítulos con más de veinte personas en pantalla.
+          que en esta serie es larguísimo: hay capítulos con más de veinte personas en pantalla. Si buscás a
+          alguien en particular, escribilo acá.
         </p>
+        <BuscarReparto />
         <div className="reparto">
           {episodios.map((e) => {
             const r = repartoDe(e.id);
