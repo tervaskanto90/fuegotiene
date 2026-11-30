@@ -2662,8 +2662,11 @@ kbd {
   }
 }
 
-/* La barra del reproductor, en pantallas donde no entra entera. */
-@media (max-width: 700px) {
+/* La barra del reproductor, en pantallas donde no entra entera, y en el
+   teléfono acostado: ahí mide 844 px de ancho pero sigue siendo un teléfono,
+   con los mismos botones grandes en el centro y el volumen en el costado.
+   El alto (500 px) deja afuera a las tabletas. */
+@media (max-width: 700px), (pointer: coarse) and (hover: none) and (max-height: 500px) {
   /* play y ±10 ya están, grandes, en el centro del video */
   .cine__boton--tambien-arriba,
   .cine__volumen {
