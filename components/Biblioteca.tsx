@@ -3,10 +3,11 @@
 import Link from "next/link";
 import Arte from "@/components/Arte";
 import Tarjeta from "@/components/Tarjeta";
-import { codigo, duracionTexto, fechaCorta, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
+import { codigo, duracionTexto, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
 import type { Marcas } from "@/lib/marcas";
 import {
   aMedias,
+  cuantoFalta,
   filtroVigente,
   guardarFiltro,
   leerFiltro,
@@ -93,6 +94,10 @@ export default function Biblioteca({ episodios }: Props) {
   // (el 92 % también): así el número del botón y la grilla nunca discuten.
   const vistosFiltro = episodios.length - faltan.size;
   const filtro = listo ? filtroVigente(filtroGuardado, vistosFiltro, episodios.length) : "todos";
+  // Cuánto falta para terminar la serie en este navegador: quien ya vio una
+  // parte quiere saber si es un fin de semana o un mes. Las duraciones salen
+  // de episodes.json, así que es un número de verdad desde la primera visita.
+  const resto = listo ? horasTexto(cuantoFalta(episodios, mapa) ?? 0) : "";
   const elegirFiltro = (f: Filtro) => {
     setFiltroGuardado(f);
     guardarFiltro(f);
@@ -260,6 +265,7 @@ export default function Biblioteca({ episodios }: Props) {
             {faltan.size === 1 ? "el que me falta" : "los que me faltan"}{" "}
             <span className="num filtro__cuenta">{faltan.size}</span>
           </button>
+          {resto && <p className="filtro__resto">te quedan {resto} de serie</p>}
         </div>
       )}
 

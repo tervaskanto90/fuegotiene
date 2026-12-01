@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aMedias, conPrevio, filtroVigente, proximoDespues, proximoSinVer, sinVer, ultimoEmpezado, unoCualquiera, type MapaProgreso } from "../lib/progress.ts";
+import { aMedias, conPrevio, cuantoFalta, filtroVigente, proximoDespues, proximoSinVer, sinVer, ultimoEmpezado, unoCualquiera, type MapaProgreso } from "../lib/progress.ts";
 
 test("aMedias: sólo los que se pueden seguir, del más reciente al más viejo", () => {
   const mapa: MapaProgreso = {
@@ -104,4 +104,33 @@ test("filtroVigente: 'faltan' sólo con algo visto y algo por ver", () => {
   assert.equal(filtroVigente("faltan", 24, 24), "todos");
   assert.equal(filtroVigente("faltan", 3, 24), "faltan");
   assert.equal(filtroVigente("todos", 3, 24), "todos");
+});
+
+test("cuantoFalta: lo que queda de los a medias más los que no se empezaron", () => {
+  const caps = [
+    { id: "s01e01", duracion: 3000 },
+    { id: "s01e02", duracion: 3000 },
+    { id: "s01e03", duracion: 3000 },
+    { id: "s01e04", duracion: 0 },
+  ];
+  const mapa: MapaProgreso = {
+    s01e01: { t: 3000, d: 3000, en: 1, visto: true },
+    s01e02: { t: 2900, d: 3000, en: 2, visto: false }, // pasó el 92 %: no falta
+    s01e03: { t: 1000, d: 3000, en: 3, visto: false }, // a medias: faltan 2000
+    s01e04: { t: 0, d: 2400, en: 4, visto: false }, // la duración la sabe el navegador
+  };
+  assert.equal(cuantoFalta(caps, mapa), 2000 + 2400);
+  assert.equal(cuantoFalta(caps.slice(0, 3), {}), 9000, "sin nada visto, la suma entera");
+  assert.equal(cuantoFalta(caps, {}), null, "un capítulo sin duración conocida: no hay total");
+  assert.equal(cuantoFalta(caps.slice(0, 2), { ...mapa, s01e02: { ...mapa.s01e02, visto: true } }), 0);
+});
+
+test("horasTexto: horas y minutos redondeados, sin ceros de más", async () => {
+  const { horasTexto } = await import("../lib/episodes.ts");
+  assert.equal(horasTexto(34800), "9 h 40 min");
+  assert.equal(horasTexto(7200), "2 h");
+  assert.equal(horasTexto(7190), "2 h");
+  assert.equal(horasTexto(2700), "45 min");
+  assert.equal(horasTexto(20), "1 min");
+  assert.equal(horasTexto(0), "");
 });

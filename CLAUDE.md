@@ -309,7 +309,10 @@ components/Biblioteca.tsx destacado (con "marcar como visto" y su "deshacer",
                           destacado (unoCualquiera() en lib/progress.ts).
                           Arriba de las temporadas, "todos / los que me faltan"
                           (aria-pressed), sólo si hay vistos y faltantes; se
-                          acuerda en ft.filtro (filtroVigente() en lib/progress.ts)
+                          acuerda en ft.filtro (filtroVigente() en lib/progress.ts).
+                          Al lado, "te quedan 12 h 13 min de serie": lo que falta
+                          de los a medias más los que no se empezaron
+                          (cuantoFalta() en lib/progress.ts, horasTexto())
 components/Tarjeta.tsx    una tarjeta de capítulo; si está vista, dice cuándo ("visto
                           ayer", "visto el 18 nov": vistoElTexto() en lib/episodes.ts,
                           con el `en` de ft.progreso, la última vez que se miró)

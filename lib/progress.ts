@@ -117,6 +117,26 @@ export function sinVer(ids: string[], mapa: MapaProgreso): string[] {
 }
 
 /**
+ * Cuánto falta para ver todos los de `capitulos` que todavía no se vieron
+ * (los mismos que cuenta `sinVer`): lo que queda de los que quedaron a medias
+ * y la duración entera del resto. Si de alguno no se sabe cuánto dura ni por
+ * `duracion` ni por lo que vio el navegador, devuelve null: un total al que le
+ * falta un capítulo diría menos de lo que es.
+ */
+export function cuantoFalta(capitulos: { id: string; duracion: number }[], mapa: MapaProgreso): number | null {
+  const faltan = new Set(sinVer(capitulos.map((c) => c.id), mapa));
+  let total = 0;
+  for (const c of capitulos) {
+    if (!faltan.has(c.id)) continue;
+    const p = mapa[c.id];
+    const d = c.duracion || p?.d || 0;
+    if (d <= 0) return null;
+    total += Math.max(0, d - (p && !p.visto ? Math.min(p.t, d) : 0));
+  }
+  return total;
+}
+
+/**
  * El primer capítulo sin ver que viene después de `actual` (sin contar a
  * `actual` ni a los de `salvo`); si no queda ninguno después, vuelve a
  * empezar por el principio. Para la capa de fin de capítulo cuando el que

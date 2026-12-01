@@ -368,6 +368,21 @@ main {
   color: var(--muted);
   font-size: 13px;
 }
+/* cuánto falta para terminar la serie: un dato, no un botón */
+.filtro__resto {
+  align-self: center;
+  margin: 0 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* angosto no entra al lado de los botones: va en su renglón, alineado a la
+   izquierda con ellos */
+@media (max-width: 520px) {
+  .filtro__resto {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
 .filtro__completa {
   margin: 0;
   padding: 14px 0 4px;

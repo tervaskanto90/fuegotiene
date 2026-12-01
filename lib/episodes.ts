@@ -91,6 +91,16 @@ export function quedaTexto(visto: number, duracion: number): string {
   return min === 1 ? "queda 1 min" : `quedan ${min} min`;
 }
 
+/** "9 h 40 min", "2 h", "45 min": para un total de varios capítulos. 0 o menos, "". */
+export function horasTexto(segundos: number): string {
+  if (!Number.isFinite(segundos) || segundos <= 0) return "";
+  const min = Math.max(1, Math.round(segundos / 60));
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
 /** "12:41" o "1:02:03" */
 export function tiempoTexto(segundos: number): string {
   const s = Math.max(0, Math.floor(segundos));
