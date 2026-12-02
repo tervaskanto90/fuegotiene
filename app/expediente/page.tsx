@@ -7,6 +7,15 @@ import { laSerie, metodo, szifron } from "@/lib/serie";
 
 export const metadata: Metadata = { title: "el expediente" };
 
+// Los id viven en cada <section> (las dos del reparto, en Reparto.tsx).
+const SECCIONES = [
+  { id: "equipo", nombre: "el equipo" },
+  { id: "metodo", nombre: "el método" },
+  { id: "caras", nombre: "las caras que vuelven" },
+  { id: "reparto", nombre: "el reparto" },
+  { id: "szifron", nombre: "quién la hizo" },
+];
+
 export default function PaginaExpediente() {
   return (
     <div className="contenedor">
@@ -27,10 +36,25 @@ export default function PaginaExpediente() {
               </div>
             ))}
           </dl>
+          {/* La página mide casi 7000 px en un teléfono: el reparto queda a
+              más de 4000 de la cabeza. Anclas comunes, sin JS, como "ir a la
+              temporada 2" de la portada. */}
+          <nav className="indice" aria-label="en esta página">
+            <span className="indice__rotulo">saltar a</span>
+            <ul className="indice__lista">
+              {SECCIONES.map((s) => (
+                <li key={s.id}>
+                  <a className="indice__enlace" href={`#${s.id}`}>
+                    {s.nombre}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <Revelar>
-          <section className="seccion">
+          <section className="seccion seccion--ancla" id="equipo">
             <h2 className="seccion__titulo seccion__titulo--linea">
               el equipo
               <span className="num">4 legajos</span>
@@ -40,7 +64,7 @@ export default function PaginaExpediente() {
         </Revelar>
 
         <Revelar>
-          <section className="seccion">
+          <section className="seccion seccion--ancla" id="metodo">
             <h2 className="seccion__titulo seccion__titulo--linea">
               el método
               <span className="num">cómo es un operativo</span>
@@ -64,7 +88,7 @@ export default function PaginaExpediente() {
         </Revelar>
 
         <Revelar>
-          <section className="seccion">
+          <section className="seccion seccion--ancla" id="szifron">
             <h2 className="seccion__titulo seccion__titulo--linea">
               quién la hizo
               <span className="num">{szifron.nombre}</span>

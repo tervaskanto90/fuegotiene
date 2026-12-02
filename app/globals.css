@@ -391,6 +391,12 @@ main {
 .seccion--temporada {
   scroll-margin-top: 88px;
 }
+/* las secciones de /expediente van dentro de un Revelar, que mientras no se
+   ve las corre 14 px hacia abajo; el navegador apunta a la caja corrida y,
+   al aparecer, el título quedaba debajo de la cabecera. Por eso 14 más. */
+.seccion--ancla {
+  scroll-margin-top: 102px;
+}
 
 .seccion__titulo--linea::after {
   content: "";
@@ -1496,6 +1502,41 @@ kbd {
   margin: 0;
   font-size: 15px;
 }
+/* "saltar a" en /expediente: anclas a cada sección. Mismo trato que el
+   salto a la temporada 2 (gris, subrayado en --line-2): no es la acción de
+   la pantalla, así que nada de ladrillo. */
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.indice__rotulo {
+  color: var(--muted);
+  font-size: 13px;
+}
+.indice__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indice__enlace {
+  color: var(--muted);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+  transition: color 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.indice__enlace:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}
 
 /* aparecer al llegar a la pantalla */
 .revelar {
@@ -2567,11 +2608,27 @@ kbd {
   .seccion--temporada {
     scroll-margin-top: 120px;
   }
+  .seccion--ancla {
+    scroll-margin-top: 134px;
+  }
   /* a 320 px el menú baja a un segundo renglón y la cabecera mide 153 */
   @media (max-width: 359px) {
     .seccion--temporada {
       scroll-margin-top: 164px;
     }
+    .seccion--ancla {
+      scroll-margin-top: 178px;
+    }
+  }
+  /* el índice de /expediente: cada salto, alto de dedo; los renglones se
+     tocan entre sí sin pisarse */
+  .indice__lista {
+    gap: 0 18px;
+  }
+  .indice__enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .seccion__salto {
     display: inline-flex;

@@ -262,7 +262,10 @@ app/error.tsx             la pantalla rota: reemplaza el cartel en inglés de
 app/page.tsx              portada (server) -> Biblioteca (client)
 app/entrar/page.tsx       login. Form HTML común, sin JS obligatorio.
 app/ver/[id]/page.tsx     reproductor
-app/expediente/page.tsx   el expediente: legajos, método y Szifrón
+app/expediente/page.tsx   el expediente: legajos, método y Szifrón. Arriba,
+                          "saltar a" con anclas sin JS a sus cinco secciones
+                          (.seccion--ancla: 14 px más de scroll-margin que la
+                          temporada, por el corrimiento de Revelar)
 app/origen/page.tsx       el origen: por qué existe el sitio
 app/juego/page.tsx        el simulacro -> Juego (client)
 app/estado/page.tsx       mantenimiento: estado de cada archivo. Fuera del menú.
@@ -477,6 +480,11 @@ pelear con la especificidad.
   ancla sin JS; el `scroll-margin-top` de `.seccion--temporada` la deja
   debajo de la cabecera fija (109 px en el teléfono, 153 a 320 px, donde el
   menú baja de renglón). Si la cabecera cambia de alto, se corrige ahí.
+- **`/expediente` mide casi 7000 px** en el teléfono. Debajo de la ficha de la
+  serie, "saltar a" lleva a el equipo, el método, las caras, el reparto y
+  quién la hizo. Mismo mecanismo que el salto a la temporada 2, con
+  `.seccion--ancla`: su `scroll-margin-top` suma los 14 px que `Revelar`
+  corre la sección mientras no se ve (si no, el título cae bajo la cabecera).
 - En `/juego`, "con ctrl + enter también arranca" se esconde con
   `hover: none` y `pointer: coarse`: en un teléfono no hay ctrl.
 - `/estado` tiene la única tabla ancha del sitio. Va envuelta en

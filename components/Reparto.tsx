@@ -16,7 +16,7 @@ export default function Reparto() {
 
   return (
     <>
-      <section className="seccion">
+      <section className="seccion seccion--ancla" id="caras">
         <h2 className="seccion__titulo seccion__titulo--linea">
           las caras que vuelven
           <span className="num">{vuelven.length} en tres o más</span>
@@ -44,7 +44,7 @@ export default function Reparto() {
         </ul>
       </section>
 
-      <section className="seccion">
+      <section className="seccion seccion--ancla" id="reparto">
         <h2 className="seccion__titulo seccion__titulo--linea">
           quién actuó en cada capítulo
           <span className="num">{total} nombres</span>
