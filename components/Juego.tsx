@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
 import type { EstadoPuerta } from "@/lib/puerta";
@@ -161,6 +162,7 @@ export default function Juego({ puerta }: Props) {
 
   return (
     <>
+      <Recibido abierta={abierta} />
       <section className="intro">
         <h1 className="intro__titulo">el juego</h1>
         <p className="intro__texto">

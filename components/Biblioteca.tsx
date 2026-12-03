@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Arte from "@/components/Arte";
+import { Llevar, Recibido } from "@/components/Llevar";
 import Tarjeta from "@/components/Tarjeta";
 import { codigo, duracionTexto, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
 import type { Marcas } from "@/lib/marcas";
@@ -115,6 +116,7 @@ export default function Biblioteca({ episodios }: Props) {
 
   return (
     <>
+      <Recibido abierta />
       <section className="seccion" style={{ marginTop: 0 }} aria-live="polite">
         {destacado ? (
           <div className="destacado">
@@ -309,6 +311,9 @@ export default function Biblioteca({ episodios }: Props) {
         </section>
         );
       })}
+
+      {/* El progreso vive en este navegador: un link lo lleva a otro. */}
+      {listo && <Llevar mapa={mapa} />}
     </>
   );
 }

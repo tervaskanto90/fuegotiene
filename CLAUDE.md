@@ -120,7 +120,11 @@ cualquiera. Las rutas de API resuelven todo esto con `quienPide` de
 entra sin identidad ninguna. Los códigos que existen salen de variables de
 entorno, y la cookie guarda un hash del código, no el código: sacar un código
 de la variable desloguea a esa persona en el acto. El
-progreso de reproducción vive en el `localStorage` de cada navegador. Lo
+progreso de reproducción vive en el `localStorage` de cada navegador; para
+llevarlo a otro, el pie de la portada arma un link con el progreso en el
+fragmento (`/#lleva=…`, que nunca llega al servidor) y del otro lado se suma
+sin borrar nada (`lib/llevar.ts`, `components/Llevar.tsx`). El pase no
+viaja: allá se gana el juego de nuevo. Lo
 compartido entre navegadores son dos JSON chicos que viven en el bucket al
 lado de los videos y que el sitio lee y reescribe enteros: `marcas.json`, que
 anota qué capítulos ya tienen portada, y
@@ -224,7 +228,7 @@ porque cada capítulo va envuelto en su propio `Revelar`).
 ```bash
 npm run dev                      # local en :3000
 npm run build                    # verificar que compila antes de deployar
-npm test                         # tests de auth, puerta, r2, mp4, marcas, simulacro, serie, reparto, progreso y episodes.json
+npm test                         # tests de auth, puerta, r2, mp4, marcas, simulacro, serie, reparto, progreso, llevar y episodes.json
 npm run prepare-videos -- <dir>  # ffmpeg: normaliza, cuadros, srt->vtt (requiere ffmpeg)
 npm run upload -- ./listos       # sube a R2 con multipart (requiere las variables)
 npm run demo                     # regenera public/demo/muestra.mp4 (requiere ffmpeg)
@@ -283,6 +287,8 @@ lib/simulacro.ts          casos del juego + motor que puntúa y narra
 lib/compartir.ts          el texto para compartir un resultado del juego (caso y
                           puntaje, nunca el plan) y compartir(): hoja del sistema
                           o portapapeles
+lib/llevar.ts             el progreso en un link: empacar(), desempacar() y
+                          juntar() (gana lo más adelantado; nunca borra un visto)
 lib/mejores.ts            el mejor puntaje de cada caso, en el localStorage de
                           ese navegador (ft.mejores). Sólo un recordatorio: el
                           pase lo decide el servidor.
@@ -316,6 +322,10 @@ components/Biblioteca.tsx destacado (con "marcar como visto" y su "deshacer",
                           Al lado, "te quedan 12 h 13 min de serie": lo que falta
                           de los a medias más los que no se empezaron
                           (cuantoFalta() en lib/progress.ts, horasTexto())
+components/Llevar.tsx     "seguir en otro lado" al pie de la portada (copia o
+                          comparte el link) y Recibido, el aviso de lo que llegó
+                          arriba de la portada o de /juego (adonde cae quien no
+                          tiene pase: el 307 conserva el fragmento)
 components/Tarjeta.tsx    una tarjeta de capítulo; si está vista, dice cuándo ("visto
                           ayer", "visto el 18 nov": vistoElTexto() en lib/episodes.ts,
                           con el `en` de ft.progreso, la última vez que se miró)

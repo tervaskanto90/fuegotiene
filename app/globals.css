@@ -2440,6 +2440,28 @@ kbd {
   margin: 0;
 }
 
+/* Seguir en otro lado: al pie de la portada, y el aviso de lo que llegó
+   arriba de la portada o del juego. */
+.llevar__texto {
+  max-width: 62ch;
+  margin: 0 0 16px;
+}
+.recibido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--ink-2);
+}
+.recibido p {
+  flex: 1 1 28ch;
+  margin: 0;
+}
+
 @media (max-width: 720px) {
   .szifron {
     grid-template-columns: 1fr;

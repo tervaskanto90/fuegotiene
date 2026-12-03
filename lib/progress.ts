@@ -34,7 +34,7 @@ export function leerProgreso(): MapaProgreso {
   }
 }
 
-function escribir(mapa: MapaProgreso) {
+export function escribirProgreso(mapa: MapaProgreso) {
   try {
     window.localStorage.setItem(CLAVE, JSON.stringify(mapa));
   } catch {
@@ -47,7 +47,7 @@ export function guardarProgreso(id: string, t: number, d: number): MapaProgreso 
   const previo = mapa[id];
   const visto = (previo?.visto ?? false) || (d > 0 && t / d >= UMBRAL_VISTO);
   mapa[id] = { t: Math.floor(t), d: Math.floor(d || previo?.d || 0), en: Date.now(), visto };
-  escribir(mapa);
+  escribirProgreso(mapa);
   return mapa;
 }
 
@@ -55,7 +55,7 @@ export function marcarVisto(id: string, visto = true): MapaProgreso {
   const mapa = leerProgreso();
   const previo = mapa[id];
   mapa[id] = { t: visto ? previo?.d ?? previo?.t ?? 0 : 0, d: previo?.d ?? 0, en: Date.now(), visto };
-  escribir(mapa);
+  escribirProgreso(mapa);
   return mapa;
 }
 
@@ -73,7 +73,7 @@ export function conPrevio(mapa: MapaProgreso, id: string, previo: Progreso | und
 
 export function reponerProgreso(id: string, previo: Progreso | undefined): MapaProgreso {
   const mapa = conPrevio(leerProgreso(), id, previo);
-  escribir(mapa);
+  escribirProgreso(mapa);
   return mapa;
 }
 
