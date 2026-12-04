@@ -608,6 +608,12 @@ copia y lo dice debajo). Va el caso, el puntaje, cuánto faltó si no llegó y l
 dirección de `/juego`; **el plan no va**, que es lo que el otro tiene que
 pensar. No aparece si no hubo operativo.
 
+Debajo del plan, la cuenta de palabras dice cuánto falta para las 25 que
+hacen falta para que haya operativo ("6 palabras; faltan 19 para que sea un
+operativo", `textoPalabras` en `lib/simulacro.ts`, con el mismo
+`MINIMO_PALABRAS` que decide "vacío"): antes el piso no se veía y quien
+mandaba tres renglones gastaba el intento en un 0. No bloquea el botón.
+
 Al tocar "corregir el plan" el desenlace se va, pero lo que le faltó al último
 plan de ese caso queda debajo del texto (`.repaso`, en memoria: se pierde al
 recargar) para corregir sin tener que acordarse.

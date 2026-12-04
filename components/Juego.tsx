@@ -6,7 +6,7 @@ import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
 import type { EstadoPuerta } from "@/lib/puerta";
-import { casos, contarPalabras, MAX_PLAN, type Resultado } from "@/lib/simulacro";
+import { casos, contarPalabras, MAX_PLAN, textoPalabras, type Resultado } from "@/lib/simulacro";
 
 type Fase = "escribiendo" | "montando" | "resultado";
 
@@ -272,6 +272,7 @@ export default function Juego({ puerta }: Props) {
               if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && fase === "escribiendo") poner();
             }}
             rows={10}
+            aria-describedby="plan-cuenta"
           />
           {fase === "escribiendo" && repaso && repaso.falto.length > 0 && (
             <aside className="repaso" aria-label="lo que le faltó al plan la vez pasada">
@@ -292,8 +293,8 @@ export default function Juego({ puerta }: Props) {
             </aside>
           )}
           <div className="plan__pie">
-            <span className="muted num">
-              {palabras} {palabras === 1 ? "palabra" : "palabras"}
+            <span id="plan-cuenta" className="muted">
+              {textoPalabras(palabras)}
             </span>
             <span className="muted plan__atajo">
               con <kbd>ctrl</kbd> + <kbd>enter</kbd> también arranca

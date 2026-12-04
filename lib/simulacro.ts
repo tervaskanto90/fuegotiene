@@ -31,7 +31,8 @@ export type Resultado = {
 };
 
 export const MAX_PLAN = 4000;
-const MINIMO_PALABRAS = 25;
+/** Por debajo de esto no hay operativo: el plan sale "vacío" con 0. */
+export const MINIMO_PALABRAS = 25;
 
 export const casos: Caso[] = [
   {
@@ -212,6 +213,19 @@ function elegir<T>(opciones: T[], semilla: number): T {
 
 export function contarPalabras(texto: string): number {
   return texto.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * La cuenta que se ve debajo del plan. Mientras no llega al mínimo dice
+ * cuánto falta: si no, quien manda tres renglones gasta el intento en un
+ * "No hay operativo" sin haber sabido que había un piso.
+ */
+export function textoPalabras(palabras: number): string {
+  const cuenta = `${palabras} ${palabras === 1 ? "palabra" : "palabras"}`;
+  if (palabras === 0) return `un operativo lleva ${MINIMO_PALABRAS} palabras o más`;
+  if (palabras >= MINIMO_PALABRAS) return cuenta;
+  const faltan = MINIMO_PALABRAS - palabras;
+  return `${cuenta}; ${faltan === 1 ? "falta una" : `faltan ${faltan}`} para que sea un operativo`;
 }
 
 const TITULOS: Record<Veredicto, string> = {

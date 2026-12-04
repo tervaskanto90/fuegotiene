@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buscarCaso, casos, contarPalabras, evaluarPlan, MAX_PLAN } from "../lib/simulacro.ts";
+import { buscarCaso, casos, contarPalabras, evaluarPlan, MAX_PLAN, MINIMO_PALABRAS, textoPalabras } from "../lib/simulacro.ts";
 
 const caso = casos[0];
 
@@ -174,4 +174,17 @@ test("la violencia manda el operativo al fondo, no al medio", () => {
      amenazamos con contarle a la familia lo que averiguamos. Después levantamos todo y no queda rastro.`,
   );
   assert.equal(r.veredicto, "se-cae");
+});
+
+test("la cuenta de palabras avisa cuánto falta para que haya operativo", () => {
+  assert.equal(textoPalabras(0), `un operativo lleva ${MINIMO_PALABRAS} palabras o más`);
+  assert.equal(textoPalabras(1), "1 palabra; faltan 24 para que sea un operativo");
+  assert.equal(textoPalabras(24), "24 palabras; falta una para que sea un operativo");
+  assert.equal(textoPalabras(25), "25 palabras");
+  assert.equal(textoPalabras(140), "140 palabras");
+  // El piso del texto es el mismo que decide "vacío".
+  const caso = casos[0];
+  const corto = Array.from({ length: MINIMO_PALABRAS - 1 }, () => "plan").join(" ");
+  assert.equal(evaluarPlan(caso, corto).veredicto, "vacio");
+  assert.notEqual(evaluarPlan(caso, corto + " más").veredicto, "vacio");
 });
