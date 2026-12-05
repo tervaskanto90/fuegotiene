@@ -446,6 +446,12 @@ main {
   gap: 8px 12px;
   animation: entrar 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+/* Al pie de cada temporada, "marcar los 13 como vistos" (Biblioteca.tsx,
+   conVistos en lib/progress.ts). Gris y chico: es para quien ya la vio en
+   otro lado, no la acción de la pantalla. */
+.temporada__pie .aviso-visto {
+  margin: 18px 0 0;
+}
 .destacado--vacio {
   display: block;
   min-height: 0;

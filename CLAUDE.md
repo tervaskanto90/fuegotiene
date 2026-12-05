@@ -322,6 +322,10 @@ components/Biblioteca.tsx destacado (con "marcar como visto" y su "deshacer",
                           Al lado, "te quedan 12 h 13 min de serie": lo que falta
                           de los a medias más los que no se empezaron
                           (cuantoFalta() en lib/progress.ts, horasTexto())
+                          Al pie de cada temporada, "marcar los 13 como vistos"
+                          (o "los 10 que faltan") para quien ya la vio en otro
+                          lado, con "deshacer" que repone cada posición
+                          (conVistos()/conPrevios() en lib/progress.ts)
 components/Llevar.tsx     "seguir en otro lado" al pie de la portada (copia o
                           comparte el link) y Recibido, el aviso de lo que llegó
                           arriba de la portada o de /juego (adonde cae quien no

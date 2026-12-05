@@ -17,6 +17,7 @@ import {
   unoCualquiera,
   useProgreso,
   type Filtro,
+  type Previos,
   type Progreso,
 } from "@/lib/progress";
 import { useRouter } from "next/navigation";
@@ -28,7 +29,7 @@ type Props = { episodios: Episodio[] };
 const MAX_TAMBIEN = 4;
 
 export default function Biblioteca({ episodios }: Props) {
-  const { mapa, listo, marcar, reponer } = useProgreso();
+  const { mapa, listo, marcar, reponer, marcarVarios, reponerVarios } = useProgreso();
   const router = useRouter();
   // El último que se marcó como visto desde el destacado, con cómo estaba
   // antes: alcanza para deshacerlo sin perder la posición.
@@ -42,6 +43,26 @@ export default function Biblioteca({ episodios }: Props) {
     if (marcado && foco.current) deshacerRef.current?.focus();
     foco.current = false;
   }, [marcado]);
+
+  // Una temporada entera marcada de una vez, para quien ya la vio en otro
+  // lado: el destacado marca de a uno y eran trece toques. Guarda cómo estaba
+  // cada capítulo para que "deshacer" no pierda ninguna posición.
+  const [temporadaMarcada, setTemporadaMarcada] = useState<{
+    temporada: number;
+    cuantos: number;
+    previos: Previos;
+  } | null>(null);
+  const deshacerTemporadaRef = useRef<HTMLButtonElement>(null);
+  const marcarTemporadaRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  // Adónde va el foco después: a "deshacer" al marcar, y de vuelta al botón
+  // de marcar al deshacer (los dos desaparecen al tocarlos).
+  const focoTemporada = useRef<"deshacer" | number | null>(null);
+  useEffect(() => {
+    const f = focoTemporada.current;
+    focoTemporada.current = null;
+    if (f === "deshacer") deshacerTemporadaRef.current?.focus();
+    else if (typeof f === "number") marcarTemporadaRefs.current.get(f)?.focus();
+  }, [temporadaMarcada]);
   // Todos o sólo los que faltan: se lee después de montar, como el progreso,
   // para que el HTML del servidor y el primer render coincidan.
   const [filtroGuardado, setFiltroGuardado] = useState<Filtro>("todos");
@@ -178,6 +199,7 @@ export default function Biblioteca({ episodios }: Props) {
                   onClick={() => {
                     const ep = destacado!.ep;
                     foco.current = true;
+                    setTemporadaMarcada(null);
                     setMarcado({ ep, previo: mapa[ep.id] });
                     marcar(ep.id);
                   }}
@@ -274,6 +296,8 @@ export default function Biblioteca({ episodios }: Props) {
       {[...temporadas.entries()].map(([temporada, todosDeLaTemporada], n, todas) => {
         const lista =
           filtro === "faltan" ? todosDeLaTemporada.filter((e) => faltan.has(e.id)) : todosDeLaTemporada;
+        const faltanAca = todosDeLaTemporada.filter((e) => faltan.has(e.id)).length;
+        const marcadaAca = temporadaMarcada?.temporada === temporada ? temporadaMarcada : null;
         return (
         <section className="seccion seccion--temporada" id={`temporada-${temporada}`} key={temporada}>
           <div className="seccion__cabeza">
@@ -307,6 +331,61 @@ export default function Biblioteca({ episodios }: Props) {
             <p className="muted filtro__completa">
               De esta temporada ya viste los {todosDeLaTemporada.length}.
             </p>
+          )}
+          {/* Quien ya vio una temporada en otro lado la anota de una vez.
+              Va al pie, después de las tarjetas: no compite con verlas. */}
+          {listo && (
+            <div className="temporada__pie" aria-live="polite">
+              {marcadaAca ? (
+                <p className="aviso-visto muted">
+                  <span>
+                    {marcadaAca.cuantos === 1
+                      ? `Anotaste uno de la temporada ${temporada} como visto.`
+                      : `Anotaste ${marcadaAca.cuantos} de la temporada ${temporada} como vistos.`}
+                  </span>
+                  <button
+                    type="button"
+                    ref={deshacerTemporadaRef}
+                    className="boton boton--chico"
+                    onClick={() => {
+                      reponerVarios(marcadaAca.previos);
+                      focoTemporada.current = temporada;
+                      setTemporadaMarcada(null);
+                    }}
+                  >
+                    deshacer
+                  </button>
+                </p>
+              ) : (
+                faltanAca > 0 && (
+                  <p className="aviso-visto muted">
+                    <span>¿Esta temporada ya la viste en otro lado?</span>
+                    <button
+                      type="button"
+                      ref={(b) => {
+                        if (b) marcarTemporadaRefs.current.set(temporada, b);
+                        else marcarTemporadaRefs.current.delete(temporada);
+                      }}
+                      className="boton boton--chico"
+                      onClick={() => {
+                        const previos = marcarVarios(todosDeLaTemporada);
+                        const cuantos = Object.keys(previos).length;
+                        if (cuantos === 0) return;
+                        focoTemporada.current = "deshacer";
+                        setMarcado(null);
+                        setTemporadaMarcada({ temporada, cuantos, previos });
+                      }}
+                    >
+                      {faltanAca === todosDeLaTemporada.length
+                        ? `marcar los ${faltanAca} como vistos`
+                        : faltanAca === 1
+                          ? "marcar el que falta como visto"
+                          : `marcar los ${faltanAca} que faltan como vistos`}
+                    </button>
+                  </p>
+                )
+              )}
+            </div>
           )}
         </section>
         );

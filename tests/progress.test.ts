@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aMedias, conPrevio, cuantoFalta, filtroVigente, proximoDespues, proximoSinVer, sinVer, ultimoEmpezado, unoCualquiera, type MapaProgreso } from "../lib/progress.ts";
+import { aMedias, conPrevio, conPrevios, conVistos, cuantoFalta, filtroVigente, proximoDespues, proximoSinVer, sinVer, ultimoEmpezado, unoCualquiera, type MapaProgreso } from "../lib/progress.ts";
 
 test("aMedias: sólo los que se pueden seguir, del más reciente al más viejo", () => {
   const mapa: MapaProgreso = {
@@ -133,4 +133,36 @@ test("horasTexto: horas y minutos redondeados, sin ceros de más", async () => {
   assert.equal(horasTexto(2700), "45 min");
   assert.equal(horasTexto(20), "1 min");
   assert.equal(horasTexto(0), "");
+});
+
+test("conVistos: marca los que faltan de una temporada y conPrevios lo deshace exacto", () => {
+  const caps = [
+    { id: "s02e01", duracion: 2700 },
+    { id: "s02e02", duracion: 2800 },
+    { id: "s02e03", duracion: 2900 },
+    { id: "s02e04", duracion: 0 },
+  ];
+  const mapa: MapaProgreso = {
+    "s02e01": { t: 2700, d: 2700, en: 10, visto: true }, // ya visto: no se toca
+    "s02e02": { t: 1200, d: 2800, en: 20, visto: false }, // a medias
+    "s01e01": { t: 300, d: 2600, en: 30, visto: false }, // otra temporada
+  };
+  const { mapa: marcado, previos } = conVistos(mapa, caps, 999);
+  assert.deepEqual(Object.keys(previos).sort(), ["s02e02", "s02e03", "s02e04"]);
+  assert.deepEqual(marcado["s02e01"], mapa["s02e01"], "el ya visto queda igual, con su fecha");
+  assert.deepEqual(marcado["s02e02"], { t: 2800, d: 2800, en: 999, visto: true });
+  assert.deepEqual(marcado["s02e03"], { t: 2900, d: 2900, en: 999, visto: true });
+  assert.equal(marcado["s02e04"].visto, true, "sin duración conocida igual queda visto");
+  assert.deepEqual(sinVer(caps.map((c) => c.id), marcado), []);
+  assert.deepEqual(marcado["s01e01"], mapa["s01e01"], "no toca otra temporada");
+  assert.equal(mapa["s02e02"].visto, false, "no muta el mapa que recibe");
+
+  const vuelto = conPrevios(marcado, previos);
+  assert.deepEqual(vuelto, mapa, "deshacer devuelve todo como estaba, posición incluida");
+  assert.equal(ultimoEmpezado(vuelto)?.id, "s01e01", "el destacado vuelve a ser el de antes");
+  assert.equal(vuelto["s02e02"].t, 1200);
+
+  const nada = conVistos(marcado, caps, 1000);
+  assert.deepEqual(nada.previos, {}, "con todo visto no hay nada que marcar");
+  assert.deepEqual(nada.mapa, marcado);
 });

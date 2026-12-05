@@ -77,6 +77,41 @@ export function reponerProgreso(id: string, previo: Progreso | undefined): MapaP
   return mapa;
 }
 
+/** Cómo estaba cada capítulo antes de marcar varios juntos (undefined: no tenía nada). */
+export type Previos = Record<string, Progreso | undefined>;
+
+/**
+ * Marca como vistos, de una vez, los de `capitulos` que todavía no se vieron
+ * (los mismos que cuenta `sinVer`): para quien ya vio una temporada en otro
+ * lado y no quiere tocar trece tarjetas. Devuelve el mapa nuevo y cómo estaba
+ * cada uno que cambió, que es lo que necesita `conPrevios` para deshacerlo
+ * sin perder ninguna posición. No toca los ya vistos ni muta `mapa`.
+ */
+export function conVistos(
+  mapa: MapaProgreso,
+  capitulos: { id: string; duracion: number }[],
+  ahora: number,
+): { mapa: MapaProgreso; previos: Previos } {
+  const faltan = new Set(sinVer(capitulos.map((c) => c.id), mapa));
+  const nuevo = { ...mapa };
+  const previos: Previos = {};
+  for (const c of capitulos) {
+    if (!faltan.has(c.id)) continue;
+    const previo = mapa[c.id];
+    previos[c.id] = previo ? { ...previo } : undefined;
+    const d = previo?.d || c.duracion || 0;
+    nuevo[c.id] = { t: d || previo?.t || 0, d, en: ahora, visto: true };
+  }
+  return { mapa: nuevo, previos };
+}
+
+/** El deshacer de `conVistos`: cada capítulo de `previos` vuelve a como estaba. */
+export function conPrevios(mapa: MapaProgreso, previos: Previos): MapaProgreso {
+  let nuevo = mapa;
+  for (const [id, previo] of Object.entries(previos)) nuevo = conPrevio(nuevo, id, previo);
+  return nuevo === mapa ? { ...mapa } : nuevo;
+}
+
 /** ¿Se puede ofrecer "seguir desde"? */
 export function reanudable(p: Progreso | undefined): boolean {
   if (!p || p.visto) return false;
@@ -202,7 +237,22 @@ export function useProgreso() {
     setMapa(reponerProgreso(id, previo));
   }, []);
 
-  return { mapa, listo, guardar, marcar, reponer };
+  // Varios juntos (una temporada): se escribe una sola vez. Devuelve cómo
+  // estaba cada uno, para el deshacer.
+  const marcarVarios = useCallback((capitulos: { id: string; duracion: number }[]): Previos => {
+    const r = conVistos(leerProgreso(), capitulos, Date.now());
+    escribirProgreso(r.mapa);
+    setMapa(r.mapa);
+    return r.previos;
+  }, []);
+
+  const reponerVarios = useCallback((previos: Previos) => {
+    const m = conPrevios(leerProgreso(), previos);
+    escribirProgreso(m);
+    setMapa(m);
+  }, []);
+
+  return { mapa, listo, guardar, marcar, reponer, marcarVarios, reponerVarios };
 }
 
 /**
