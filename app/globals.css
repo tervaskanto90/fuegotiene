@@ -2296,6 +2296,13 @@ kbd {
   gap: 16px;
   flex-wrap: wrap;
 }
+/* Lo que va a la derecha del pie (el botón del plan, "simulador local" en el
+   desenlace) se separa con este espacio: sin flex quedaba pegado al texto de
+   la izquierda, a mitad del ancho. */
+.plan__pie .espacio,
+.desenlace__pie .espacio {
+  flex: 1;
+}
 
 .montando {
   display: flex;
@@ -2748,6 +2755,9 @@ kbd {
   .desenlace__pie .boton {
     flex: 1 1 auto;
     justify-content: center;
+  }
+  .desenlace__pie .espacio {
+    flex: none;
   }
 
   /* el expediente: dos columnas no entran en un teléfono */
