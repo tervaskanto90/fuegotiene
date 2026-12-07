@@ -595,7 +595,7 @@ código de `CODIGOS_LIBRES`, sigue entrando sin jugar hasta que se lo saquen
 de la variable.
 
 El mínimo es 70 y se cambia con `PUNTAJE_PARA_ENTRAR` sin tocar código. Se
-puede intentar las veces que uno quiera, con cualquiera de los seis casos, y
+puede intentar las veces que uno quiera, con cualquiera de los siete casos, y
 el pase se queda con el mejor puntaje: nadie pierde la entrada por volver a
 jugar y salir peor. Cada chip de caso muestra además el mejor puntaje que
 sacó ese navegador ahí (menta si alcanzó el mínimo); vive en `localStorage`,
@@ -603,7 +603,7 @@ como el progreso, y no decide nada. Con eso mismo, "otro caso" (al pie del
 desenlace) lleva al siguiente que ese navegador todavía no pasó
 (`siguienteCaso`), o al siguiente en orden si ya los pasó todos, y deja el
 foco en su pestaña. Debajo de los chips, una línea gris suma lo mismo
-("Pasaste 3 de los seis casos con 70 o más; quedan 3.", `textoCuenta`); no
+("Pasaste 3 de los siete casos con 70 o más; quedan 4.", `textoCuenta`); no
 aparece si ese navegador todavía no jugó ninguno.
 
 Al pie del desenlace, "compartir el resultado" abre la hoja de compartir del

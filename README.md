@@ -14,7 +14,7 @@ R2, sin base de datos.
 - **Se entra sin contraseña y los capítulos se ganan jugando.** Quien abre la
   dirección ve el juego y el origen. Para los capítulos y el expediente hay
   que ponerse en el lugar de Santos y armar un operativo que saque 70 sobre
-  100 o más, con cualquiera de los seis casos y las veces que uno quiera.
+  100 o más, con cualquiera de los siete casos y las veces que uno quiera.
 - Los códigos son la excepción: `CODIGOS_LIBRES` se saltea el juego y
   `CODIGOS_DUENO` además entra a `/estado` y `/subir`. Ninguno es obligatorio.
 - **CLAUDE.md**: cómo está hecho y por qué, para quien toque el código.

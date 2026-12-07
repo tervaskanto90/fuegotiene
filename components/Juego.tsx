@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
-import { anotarMejor, cuentaCasos, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
+import { anotarMejor, cuentaCasos, enLetras, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
 import type { EstadoPuerta } from "@/lib/puerta";
 import { casos, contarPalabras, MAX_PLAN, textoPalabras, type Resultado } from "@/lib/simulacro";
 
@@ -183,7 +183,7 @@ export default function Juego({ puerta }: Props) {
         ) : (
           <p>
             Los 24 capítulos y el expediente se abren con un operativo que saque <b className="num">{puerta.minimo}</b> sobre{" "}
-            100 o más, en cualquiera de los seis casos. Sin contraseña ni registro, y con todos los intentos que quieras.
+            100 o más, en cualquiera de los {enLetras(casos.length)} casos. Sin contraseña ni registro, y con todos los intentos que quieras.
           </p>
         )}
       </aside>

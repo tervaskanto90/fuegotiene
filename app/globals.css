@@ -2161,7 +2161,7 @@ kbd {
 .caso-chip__mejor--paso {
   color: var(--mint);
 }
-/* "Pasaste 3 de los seis casos…": la suma de los chips, en una línea gris
+/* "Pasaste 3 de los siete casos…": la suma de los chips, en una línea gris
    debajo de ellos (lib/mejores.ts, textoCuenta). Sólo si se jugó alguno. */
 .casos-cuenta {
   margin: -8px 0 18px;

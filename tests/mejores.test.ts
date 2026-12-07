@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { anotarMejor, cuentaCasos, normalizarMejores, siguienteCaso, textoCuenta } from "../lib/mejores.ts";
+import { anotarMejor, cuentaCasos, enLetras, normalizarMejores, siguienteCaso, textoCuenta } from "../lib/mejores.ts";
 
 test("el mejor puntaje sólo sube", () => {
   let m = anotarMejor({}, "panaderia", 54);
@@ -39,6 +39,12 @@ test("otro caso salta al siguiente que todavía no pasaste", () => {
   assert.equal(siguienteCaso(ids, "b", { c: 69 }, 70), "c", "69 no alcanza: no cuenta como pasado");
   assert.equal(siguienteCaso(ids, "b", { a: 80, c: 80, d: 80 }, 70), "c", "si sólo falta el abierto, el siguiente");
   assert.equal(siguienteCaso(ids, "d", { a: 80, b: 80, c: 80, d: 80 }, 70), "a", "todos pasados: el siguiente");
+});
+
+test("enLetras: chicos en letras, grandes en cifras", () => {
+  assert.equal(enLetras(7), "siete");
+  assert.equal(enLetras(1), "uno");
+  assert.equal(enLetras(12), "12");
 });
 
 test("la cuenta de casos jugados y pasados", () => {

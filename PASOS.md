@@ -221,7 +221,7 @@ panel de Cloudflare.
 
 Quien abre la dirección ve el juego y el origen; los capítulos y el
 expediente se abren cuando arma un operativo que saca **70 sobre 100 o más**.
-Puede intentar las veces que quiera, con cualquiera de los seis casos.
+Puede intentar las veces que quiera, con cualquiera de los siete casos.
 
 En "capítulos" y en "el expediente" aparece un candado hasta que lo logra. Si
 los toca igual, el sitio lo lleva al juego y le explica el trato en una línea.

@@ -41,7 +41,7 @@ los archivos locales, o `node scripts/convertir.mjs entrada salida.mp4`.
 - [ ] El juego no guarda nada: cada partida arranca de cero y el plan se
       pierde al recargar. Si se quiere historial, va en `localStorage`,
       no en el bucket.
-- [ ] Los seis casos son inventados, en el espíritu de la serie. Se pueden
+- [ ] Los siete casos son inventados, en el espíritu de la serie. Se pueden
       agregar más en `lib/simulacro.ts`: el motor no necesita cambios.
 - [ ] El motor entiende los planes escritos en criollo, no sólo los que usan
       el vocabulario del oficio, y no confunde "golpea la puerta" con

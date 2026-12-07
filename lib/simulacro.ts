@@ -113,6 +113,19 @@ export const casos: Caso[] = [
       "En el pueblo todos se conocen: un escándalo se lo comen ellos.",
     ],
   },
+  {
+    id: "resena",
+    titulo: "Las estrellas que se compran",
+    cliente: "Hugo Barreiro, 55 años, parrillero",
+    problema:
+      "Tiene una parrilla en Mataderos desde hace veinte años. Un crítico con medio millón de seguidores le pidió plata por una reseña buena; Hugo le dijo que no, y a la semana salió un video destrozándolo. Las mesas se vaciaron.",
+    objetivo: "Que el crítico se desdiga por su cuenta y no le vuelva a cobrar una reseña a nadie.",
+    limites: [
+      "El pedido de plata fue en persona: no hay un mensaje ni un audio que lo pruebe.",
+      "El crítico desconfía de las invitaciones y nunca come dos veces en el mismo lugar.",
+      "Hugo tiene doce empleados y no aguanta otro mes así.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {

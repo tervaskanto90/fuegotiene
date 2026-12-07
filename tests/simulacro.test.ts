@@ -100,16 +100,23 @@ test("un texto gigante no rompe nada", () => {
   assert.ok(MAX_PLAN < 10000);
 });
 
-test("los seis casos están completos y son distintos", () => {
-  assert.equal(casos.length, 6);
-  assert.equal(new Set(casos.map((c) => c.id)).size, 6);
+test("los siete casos están completos y son distintos", () => {
+  assert.equal(casos.length, 7);
+  assert.equal(new Set(casos.map((c) => c.id)).size, 7);
   for (const c of casos) {
     assert.ok(c.titulo && c.cliente.includes(","), c.id);
     assert.ok(c.problema.length > 80 && c.objetivo.length > 20, c.id);
     assert.ok(c.limites.length >= 3, c.id);
+    // La nota del desenlace pega el objetivo delante de otra oración: tiene
+    // que cerrar con punto.
+    assert.match(c.objetivo, /\.$/, c.id);
     assert.equal(buscarCaso(c.id), c);
   }
   assert.equal(buscarCaso("no-existe"), undefined);
+});
+
+test("el plan completo abre la puerta desde cualquiera de los casos", () => {
+  for (const c of casos) assert.ok(evaluarPlan(c, PLAN_COMPLETO).puntaje >= 70, c.id);
 });
 
 test("contarPalabras", () => {

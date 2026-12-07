@@ -72,13 +72,18 @@ export function cuentaCasos(ids: string[], mapa: Mejores, minimo: number) {
 
 const NUMEROS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
 
+/** Un número chico en letras ("siete"); de diez para arriba, en cifras. */
+export function enLetras(n: number): string {
+  return NUMEROS[n] ?? String(n);
+}
+
 /**
  * La línea que va debajo de los casos. Vacía si este navegador no jugó
  * ninguno: ahí no hay nada que contar y el cartel de la puerta ya dice el trato.
  */
 export function textoCuenta(c: { jugados: number; pasados: number; total: number }, minimo: number): string {
   if (c.jugados === 0) return "";
-  const total = NUMEROS[c.total] ?? String(c.total);
+  const total = enLetras(c.total);
   if (c.pasados === c.total) return `Pasaste los ${total} casos.`;
   if (c.pasados === 0) {
     return c.jugados === 1
