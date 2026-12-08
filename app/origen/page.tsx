@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Cabecera from "@/components/Cabecera";
 import Revelar from "@/components/Revelar";
 import { origen } from "@/lib/origen";
+import { estadoPuerta } from "@/lib/pases";
 
 export const metadata: Metadata = { title: "el origen" };
 
-export default function PaginaOrigen() {
+export default async function PaginaOrigen() {
+  const puerta = await estadoPuerta();
   return (
     <div className="contenedor">
       <Cabecera activa="origen" />
@@ -48,6 +51,30 @@ export default function PaginaOrigen() {
             );
           })}
         </div>
+
+        {/* El relato termina a casi 6000 px de scroll en el teléfono: el pie
+            dice adónde seguir. Sin ladrillo, que en esta pantalla ya está en
+            la última frase. A "/" va un <a> y no un <Link>, como en el juego:
+            el router no tiene que guardar un rebote de cuando no había pase. */}
+        <nav className="relato__sigue" aria-label="adónde seguir">
+          {puerta.paso ? (
+            <>
+              <p>Los capítulos están del otro lado.</p>
+              <a className="boton" href="/">
+                ir a los capítulos
+              </a>
+            </>
+          ) : (
+            <>
+              <p>
+                Los capítulos se abren con un operativo que saque {puerta.minimo} o más.
+              </p>
+              <Link className="boton" href="/juego">
+                armar un operativo
+              </Link>
+            </>
+          )}
+        </nav>
       </main>
     </div>
   );

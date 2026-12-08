@@ -2036,6 +2036,26 @@ kbd {
   margin-top: 20px;
 }
 
+.relato__sigue {
+  margin-top: 8px;
+  padding: 26px 0 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.relato__sigue p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+/* En la compu, alineado con la columna del texto del relato (260 + 24). */
+@media (min-width: 721px) {
+  .relato__sigue {
+    padding-left: 284px;
+  }
+}
+
 @media (max-width: 720px) {
   .relato__cap {
     grid-template-columns: 1fr;

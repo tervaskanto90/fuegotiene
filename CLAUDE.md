@@ -221,7 +221,10 @@ no existía. Si cambia algo grande —la puerta, lo que cuesta, cómo suben los
 archivos—, el relato se toca en el mismo commit. El tono es contenido: la épica sale de los hechos,
 no de los adjetivos. El acento ladrillo va una sola vez, en la última frase
 (`.relato__cierre`, marcado desde el componente: un `:last-child` no sirve
-porque cada capítulo va envuelto en su propio `Revelar`).
+porque cada capítulo va envuelto en su propio `Revelar`). Debajo del relato, un
+pie sin ladrillo dice adónde seguir (`.relato__sigue`): sin pase, "armar un
+operativo" con el mínimo; con pase, "ir a los capítulos" (un `<a>`, como en
+el juego). En el teléfono la página mide unos 6300 px y terminaba en nada.
 
 ## Comandos
 
