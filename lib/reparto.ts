@@ -133,3 +133,27 @@ export function buscarEnReparto(texto: string, maximo = 8): Busqueda {
   );
   return { hallados: puntuados.slice(0, maximo).map((p) => p.f), total: puntuados.length };
 }
+
+export type ConQuien = {
+  /** hasta `cuantos` nombres, primero los que tienen personaje con nombre */
+  nombres: string[];
+  /** cuántos nombres tiene el reparto entero del capítulo */
+  total: number;
+};
+
+/**
+ * Quiénes actúan en un capítulo, para decirlo en una línea donde la sinopsis
+ * no está (vacía a propósito). Van primero los invitados con un papel
+ * nombrado, que son los que mueven el capítulo, en el orden del listado;
+ * después el resto de los invitados. Nunca los de `tambien`.
+ */
+export function conQuien(id: string, cuantos = 3): ConQuien {
+  const r = repartoDe(id);
+  const con = r.invitados.filter((i) => i.personaje);
+  const sin = r.invitados.filter((i) => !i.personaje);
+  return {
+    nombres: [...con, ...sin].slice(0, cuantos).map((i) => i.actor),
+    total: r.invitados.length + r.tambien.length,
+  };
+}
+

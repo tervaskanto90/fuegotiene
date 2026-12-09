@@ -394,7 +394,8 @@ main {
 /* las secciones de /expediente van dentro de un Revelar, que mientras no se
    ve las corre 14 px hacia abajo; el navegador apunta a la caja corrida y,
    al aparecer, el título quedaba debajo de la cabecera. Por eso 14 más. */
-.seccion--ancla {
+.seccion--ancla,
+.reparto__cap {
   scroll-margin-top: 102px;
 }
 
@@ -428,6 +429,14 @@ main {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
+}
+/* "con Gimena Accardi, Jorge D'Elía y Luis Machín · los 17 del reparto" */
+.destacado__con {
+  margin: 0;
+  line-height: 1.45;
+}
+.destacado__con a {
+  white-space: nowrap;
 }
 .destacado__acciones {
   margin-top: 10px;
@@ -1889,7 +1898,8 @@ kbd {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--line-2);
+  /* --line-2 daba 3,2:1 con el capítulo abierto; es texto, no borde */
+  color: var(--muted);
 }
 .reparto__ver {
   margin: 14px 0 0;
@@ -2663,7 +2673,8 @@ kbd {
   .seccion--temporada {
     scroll-margin-top: 120px;
   }
-  .seccion--ancla {
+  .seccion--ancla,
+  .reparto__cap {
     scroll-margin-top: 134px;
   }
   /* a 320 px el menú baja a un segundo renglón y la cabecera mide 153 */
@@ -2671,7 +2682,8 @@ kbd {
     .seccion--temporada {
       scroll-margin-top: 164px;
     }
-    .seccion--ancla {
+    .seccion--ancla,
+    .reparto__cap {
       scroll-margin-top: 178px;
     }
   }
@@ -2719,12 +2731,14 @@ kbd {
      cada lado dan 45. */
   .puerta a,
   .entrar p a,
-  .relato__texto a {
+  .relato__texto a,
+  .destacado__con a {
     position: relative;
   }
   .puerta a::after,
   .entrar p a::after,
-  .relato__texto a::after {
+  .relato__texto a::after,
+  .destacado__con a::after {
     content: "";
     position: absolute;
     inset: -14px -8px;

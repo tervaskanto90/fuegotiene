@@ -110,3 +110,9 @@ export function tiempoTexto(segundos: number): string {
   const mm = h ? String(m).padStart(2, "0") : String(m);
   return `${h ? h + ":" : ""}${mm}:${String(r).padStart(2, "0")}`;
 }
+
+/** "A", "A y B", "A, B y C". */
+export function enumerar(nombres: string[]): string {
+  if (nombres.length <= 1) return nombres.join("");
+  return `${nombres.slice(0, -1).join(", ")} y ${nombres[nombres.length - 1]}`;
+}

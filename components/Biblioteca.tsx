@@ -4,8 +4,10 @@ import Link from "next/link";
 import Arte from "@/components/Arte";
 import { Llevar, Recibido } from "@/components/Llevar";
 import Tarjeta from "@/components/Tarjeta";
-import { codigo, duracionTexto, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
+import { codigo, duracionTexto, enumerar, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
 import type { Marcas } from "@/lib/marcas";
+// Sólo el tipo: el reparto entero no viaja al navegador (lo arma app/page.tsx).
+import type { ConQuien } from "@/lib/reparto";
 import {
   aMedias,
   cuantoFalta,
@@ -23,12 +25,12 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { episodios: Episodio[] };
+type Props = { episodios: Episodio[]; elenco?: Record<string, ConQuien> };
 
 /** Cuántos a medias se muestran además del destacado: una fila, no otra grilla. */
 const MAX_TAMBIEN = 4;
 
-export default function Biblioteca({ episodios }: Props) {
+export default function Biblioteca({ episodios, elenco = {} }: Props) {
   const { mapa, listo, marcar, reponer, marcarVarios, reponerVarios } = useProgreso();
   const router = useRouter();
   // El último que se marcó como visto desde el destacado, con cómo estaba
@@ -176,6 +178,24 @@ export default function Biblioteca({ episodios }: Props) {
                   .filter(Boolean)
                   .join(" · ");
                 return meta && <span className="muted">{meta}</span>;
+              })()}
+              {(() => {
+                // La sinopsis está vacía a propósito: lo que sí se puede decir
+                // del capítulo es quién actúa. El enlace abre ese capítulo en
+                // el reparto del expediente.
+                const con = elenco[destacado.ep.id];
+                if (!con || con.nombres.length === 0) return null;
+                return (
+                  <p className="destacado__con muted">
+                    con {enumerar(con.nombres)}
+                    {con.total > con.nombres.length && (
+                      <>
+                        {" · "}
+                        <Link href={`/expediente#reparto-${destacado.ep.id}`}>los {con.total} del reparto</Link>
+                      </>
+                    )}
+                  </p>
+                );
               })()}
               <div
                 className={`destacado__acciones${destacado.desde !== null ? " destacado__acciones--tres" : ""}`}

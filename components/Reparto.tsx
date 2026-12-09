@@ -1,5 +1,6 @@
 import { codigo, episodios } from "@/lib/episodes";
 import Link from "next/link";
+import AbrirAncla from "@/components/AbrirAncla";
 import BuscarReparto from "@/components/BuscarReparto";
 import DondeAparece from "@/components/DondeAparece";
 import { recurrentes, repartoDe, totalDeNombres } from "@/lib/reparto";
@@ -60,7 +61,7 @@ export default function Reparto() {
             const r = repartoDe(e.id);
             const cuantos = r.invitados.length + r.tambien.length;
             return (
-              <details className="reparto__cap" key={e.id}>
+              <details className="reparto__cap" key={e.id} id={`reparto-${e.id}`}>
                 <summary>
                   <span className="reparto__codigo narrow">{codigo(e)}</span>
                   <span className="reparto__titulo">{e.titulo}</span>
@@ -92,6 +93,7 @@ export default function Reparto() {
             );
           })}
         </div>
+        <AbrirAncla />
         <p className="reparto__fuente muted">
           Los nombres salen de la lista de episodios de Wikipedia en español. Son datos, no texto: acá no hay
           sinopsis copiadas.

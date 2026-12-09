@@ -311,7 +311,12 @@ app/api/stream/[id]       firma la URL de R2 y redirige (302)
 app/api/stream/[id]/sub   subtítulos .vtt, devueltos desde acá
 app/api/estado            prueba el bucket y lista los archivos sueltos
 app/api/estado/[id]       HEAD + lectura parcial del archivo -> JSON
-components/Biblioteca.tsx destacado (con "marcar como visto" y su "deshacer",
+components/Biblioteca.tsx destacado (con "con Gimena Accardi, Jorge D'Elía y Luis
+                          Machín · los 17 del reparto": conQuien() de
+                          lib/reparto.ts, armado en app/page.tsx para no mandar
+                          el reparto entero al navegador; el enlace abre ese
+                          capítulo en /expediente#reparto-s01e03 con
+                          components/AbrirAncla.tsx), "marcar como visto" y su "deshacer",
                           que repone la posición exacta: conPrevio() en
                           lib/progress.ts), "también quedaron a medias" (hasta
                           cuatro más, de aMedias()) + grilla por temporada,
@@ -347,6 +352,8 @@ components/Reproductor.tsx reproductor a pantalla entera: controles propios,
 components/Iconos.tsx     íconos SVG del reproductor
 components/Expediente.tsx las cuatro fichas y el legajo que se abre
 components/Reparto.tsx    las caras que vuelven + el reparto por capítulo
+                          (cada <details> con id reparto-<id>; AbrirAncla lo
+                          abre si la dirección trae ese ancla)
 components/BuscarReparto.tsx "buscar un nombre" arriba del reparto por capítulo:
                           actor o personaje, sin acentos ni apóstrofos, hasta
                           ocho resultados con sus capítulos (DondeAparece).
@@ -670,7 +677,10 @@ remakes de España y México. Si hace falta ampliar estos datos, el camino es
 el mismo: que el dueño pase el material, no que Claude lo busque de memoria.
 Los nombres son datos; las sinopsis de esa misma fuente no se copian.
 
-La sección los muestra en `/expediente`: cada cara que vuelve se abre y
+Como la sinopsis está vacía, el destacado de la portada dice quién actúa:
+hasta tres invitados (primero los que tienen personaje con nombre) y un
+enlace que abre ese capítulo en el reparto. La sección entera vive en
+`/expediente`: cada cara que vuelve se abre y
 dice en qué capítulos aparece, con enlace a cada uno, y cada capítulo del
 reparto termina con un botón para verlo, y arriba de los capítulos un campo
 busca cualquiera de los 463 nombres (o un personaje: "galvan" encuentra a

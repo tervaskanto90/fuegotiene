@@ -125,3 +125,21 @@ test("buscarEnReparto() encuentra sin acentos, por personaje y en cualquier orde
   // Los que más vuelven van arriba entre los que empiezan igual: Ricci.
   assert.equal(buscarEnReparto("ricci").hallados[0].actor, "Juan Carlos Ricci");
 });
+
+test("conQuien() pone primero a los que tienen papel con nombre y cuenta el reparto entero", async () => {
+  const { conQuien } = await import("../lib/reparto.ts");
+  const { enumerar } = await import("../lib/episodes.ts");
+  // En el 1x03 la primera invitada del listado no tiene personaje: pasa atrás.
+  assert.deepEqual(conQuien("s01e03"), {
+    nombres: ["Gimena Accardi", "Jorge D'Elía", "Luis Machín"],
+    total: 17,
+  });
+  assert.deepEqual(conQuien("s01e01").nombres, ["Nilda Raggi", "Claudio Rissi", "Carola Reyna"]);
+  // El 2x07 tiene dos invitados y uno sin papel con nombre: sale igual, segundo.
+  assert.deepEqual(conQuien("s02e07").nombres, ["Héctor Malamud", "Carlos Bermejo"]);
+  assert.deepEqual(conQuien("no-existe"), { nombres: [], total: 0 });
+  assert.equal(enumerar([]), "");
+  assert.equal(enumerar(["A"]), "A");
+  assert.equal(enumerar(["A", "B"]), "A y B");
+  assert.equal(enumerar(["A", "B", "C"]), "A, B y C");
+});
