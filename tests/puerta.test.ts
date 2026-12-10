@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { crearPase, idAnonimo, verificarPase } from "../lib/auth.ts";
-import { conPase, decidirPuerta, MAX_PASES, normalizarPases, puntajeParaEntrar, type Pases } from "../lib/puerta.ts";
+import {
+  conPase,
+  decidirPuerta,
+  MAX_PASES,
+  normalizarPases,
+  puntajeDelPase,
+  puntajeParaEntrar,
+  textoSigueAbierta,
+  type Pases,
+} from "../lib/puerta.ts";
 
 const secret = "un-secreto-de-prueba-largo-para-firmar-1234567890";
 const config = { secret, codigos: ["codigo-de-octavio"], libres: [], duenos: [], version: "1" };
@@ -81,6 +90,30 @@ test("un pase nuevo no pisa uno mejor", () => {
   const nuevo = conPase(base, "mama", { puntaje: 72, caso: "obra", fecha: 4 });
   assert.equal(nuevo.mama.puntaje, 72);
   assert.equal(nuevo.octavio.puntaje, 88, "el de al lado queda intacto");
+});
+
+test("el puntaje del pase nunca baja al volver a jugar", () => {
+  // sin pase: entra sólo lo que alcanza
+  assert.equal(puntajeDelPase(40, 70, null), null);
+  assert.equal(puntajeDelPase(70, 70, null), 70);
+  // con pase de 100: ni un 75 ni un 40 lo pisan
+  assert.equal(puntajeDelPase(75, 70, 100), 100);
+  assert.equal(puntajeDelPase(40, 70, 100), 100);
+  // con pase de 72: un 90 lo mejora, un 50 no lo toca
+  assert.equal(puntajeDelPase(90, 70, 72), 90);
+  assert.equal(puntajeDelPase(50, 70, 72), 72);
+});
+
+test("el desenlace le dice a quien ya pasó que la puerta sigue abierta", () => {
+  assert.equal(
+    textoSigueAbierta(40, 100, 70),
+    "Este no alcanzaba, pero la puerta ya estaba abierta y sigue así: vale tu mejor puntaje, 100.",
+  );
+  assert.equal(textoSigueAbierta(75, 100, 70), "La puerta ya estaba abierta y sigue así: vale tu mejor puntaje, 100.");
+  assert.equal(textoSigueAbierta(100, 100, 70), "La puerta ya estaba abierta y sigue así: vale tu mejor puntaje, 100.");
+  assert.equal(textoSigueAbierta(90, 72, 70), "La puerta ya estaba abierta, y tu mejor puntaje pasa de 72 a 90.");
+  // entró con un código, sin puntaje: no hay con qué comparar
+  assert.equal(textoSigueAbierta(40, null, 70), null);
 });
 
 test("el registro de pases no crece para siempre", () => {

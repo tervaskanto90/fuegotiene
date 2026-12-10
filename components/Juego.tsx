@@ -5,13 +5,21 @@ import { useEffect, useRef, useState } from "react";
 import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, enLetras, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
-import type { EstadoPuerta } from "@/lib/puerta";
+import { textoSigueAbierta, type EstadoPuerta } from "@/lib/puerta";
 import { casos, contarPalabras, MAX_PLAN, textoPalabras, type Resultado } from "@/lib/simulacro";
 
 type Fase = "escribiendo" | "montando" | "resultado";
 
 /** Lo que /api/simulacro agrega al resultado para contar cómo quedó la puerta. */
-type Puerta = { minimo: number; puntaje: number; paso: boolean; recien: boolean };
+/** `previo` y `mejor`: el puntaje del pase antes y después de este intento. */
+type Puerta = {
+  minimo: number;
+  puntaje: number;
+  paso: boolean;
+  recien: boolean;
+  previo?: number | null;
+  mejor?: number | null;
+};
 type Respuesta = Resultado & { puerta?: Puerta };
 
 type Props = { puerta: EstadoPuerta };
@@ -61,7 +69,13 @@ export default function Juego({ puerta }: Props) {
   const router = useRouter();
 
   const caso = casos.find((c) => c.id === casoId)!;
-  const puntajeLogrado = resultado?.puerta?.paso ? resultado.puerta.puntaje : puerta.puntaje;
+  // El cartel dice el mejor puntaje del pase, no el del último intento: quien
+  // pasó con 100 y vuelve a jugar con 40 sigue habiendo pasado con 100.
+  const puntajeLogrado = resultado?.puerta?.mejor ?? puerta.puntaje;
+  const sigueAbierta =
+    resultado?.puerta?.paso && !resultado.puerta.recien && resultado.veredicto !== "vacio"
+      ? textoSigueAbierta(resultado.puntaje, resultado.puerta.previo ?? null, resultado.puerta.minimo)
+      : null;
   const plan = planes[casoId] ?? "";
   const palabras = contarPalabras(plan);
   const cuenta = textoCuenta(
@@ -390,6 +404,12 @@ export default function Juego({ puerta }: Props) {
               Para abrir la puerta faltan{" "}
               <span className="num">{resultado.puerta.minimo - resultado.puerta.puntaje}</span>. Corregí el plan o
               probá con otro caso.
+            </p>
+          )}
+
+          {sigueAbierta && (
+            <p className="sigue-abierta muted" style={{ "--i": resultado.fases.length + 2 } as React.CSSProperties}>
+              {sigueAbierta}
             </p>
           )}
 

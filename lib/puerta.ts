@@ -98,6 +98,30 @@ export function conPase(pases: Pases, id: string, pase: Pase): Pases {
   return salida;
 }
 
+/**
+ * El puntaje que queda en el pase después de jugar. Nunca baja: quien ya
+ * pasó con 100 y vuelve a jugar con otro caso no queda con 75 ni con 40. Es
+ * null si no había pase y este operativo tampoco alcanzó.
+ */
+export function puntajeDelPase(nuevo: number, minimo: number, previo: number | null): number | null {
+  const alcanza = nuevo >= minimo ? nuevo : null;
+  if (previo === null) return alcanza;
+  return alcanza === null ? previo : Math.max(previo, alcanza);
+}
+
+/**
+ * La línea del desenlace para quien ya tenía la puerta abierta y volvió a
+ * jugar: que un puntaje bajo no le haga pensar que perdió la entrada. Null si
+ * no hay con qué comparar (entró con un código, sin puntaje).
+ */
+export function textoSigueAbierta(puntaje: number, previo: number | null, minimo: number): string | null {
+  if (previo === null) return null;
+  if (puntaje > previo) return `La puerta ya estaba abierta, y tu mejor puntaje pasa de ${previo} a ${puntaje}.`;
+  if (puntaje < minimo)
+    return `Este no alcanzaba, pero la puerta ya estaba abierta y sigue así: vale tu mejor puntaje, ${previo}.`;
+  return `La puerta ya estaba abierta y sigue así: vale tu mejor puntaje, ${previo}.`;
+}
+
 // --- qué pide cada ruta ---
 //
 // Lo que aplica el middleware, puesto acá para que se pueda testear sin

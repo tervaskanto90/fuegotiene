@@ -607,7 +607,13 @@ de la variable.
 El mínimo es 70 y se cambia con `PUNTAJE_PARA_ENTRAR` sin tocar código. Se
 puede intentar las veces que uno quiera, con cualquiera de los siete casos, y
 el pase se queda con el mejor puntaje: nadie pierde la entrada por volver a
-jugar y salir peor. Cada chip de caso muestra además el mejor puntaje que
+jugar y salir peor. Eso vale para la cookie y para el cartel: la cookie
+nueva lleva el mayor entre el que traía y el de este intento
+(`puntajeDelPase` en `lib/puerta.ts`; antes un 75 después de un 100 la
+pisaba), y el cartel de arriba dice ese, no el del último intento (decía
+"Pasaste con 40."). Al pie del desenlace, quien ya tenía la puerta abierta
+lee que sigue así y con cuánto (`textoSigueAbierta`, `.sigue-abierta`), o
+que su mejor puntaje subió. Cada chip de caso muestra además el mejor puntaje que
 sacó ese navegador ahí (menta si alcanzó el mínimo); vive en `localStorage`,
 como el progreso, y no decide nada. Con eso mismo, "otro caso" (al pie del
 desenlace) lleva al siguiente que ese navegador todavía no pasó

@@ -23,7 +23,7 @@ import {
   verificarSesion,
 } from "@/lib/auth";
 import { guardarPase } from "@/lib/pases";
-import { puntajeParaEntrar } from "@/lib/puerta";
+import { puntajeDelPase, puntajeParaEntrar } from "@/lib/puerta";
 import { buscarCaso, evaluarPlan, MAX_PLAN } from "@/lib/simulacro";
 
 export const runtime = "nodejs";
@@ -57,7 +57,11 @@ export async function POST(req: NextRequest) {
   const paseActual = await verificarPase(req.cookies.get(COOKIE_PASE)?.value, config.config);
   const tenia = !!sesion?.libre || paseActual !== null;
   const abre = resultado.puntaje >= minimo;
-  const puerta = { minimo, puntaje: resultado.puntaje, paso: abre || tenia, recien: abre && !tenia };
+  // `previo` y `mejor` son lo que dice el pase antes y después: el cartel de
+  // la puerta muestra el mejor, no el de este intento.
+  const previo = paseActual?.puntaje ?? null;
+  const mejor = puntajeDelPase(resultado.puntaje, minimo, previo);
+  const puerta = { minimo, puntaje: resultado.puntaje, paso: abre || tenia, recien: abre && !tenia, previo, mejor };
 
   const res = NextResponse.json({ ...resultado, puerta }, { headers: sinCache });
   if (abre && !sesion?.libre) {
@@ -66,7 +70,7 @@ export async function POST(req: NextRequest) {
     const id = sesion?.id ?? paseActual?.id ?? idAnonimo();
     res.cookies.set(
       COOKIE_PASE,
-      await crearPase(id, resultado.puntaje, config.config),
+      await crearPase(id, mejor ?? resultado.puntaje, config.config),
       opcionesCookie(process.env.NODE_ENV === "production"),
     );
     await guardarPase(id, { puntaje: resultado.puntaje, caso: caso.id, fecha: Date.now() });
