@@ -73,7 +73,7 @@ export const origen = {
       parrafos: [
         "Así que la puerta se dio vuelta. Hoy no hay contraseña ni hay que registrarse: el que entra se encuentra con un caso.",
         "Llega un cliente con un problema que ya intentó resolver por las buenas. Te toca a vos armar el operativo, como lo armaría Santos: quién averigua qué, por quién se hace pasar cada uno, qué hay que montar, en qué orden pasan las cosas y cómo se sale sin dejar rastro. Lo escribís, se simula, y te cuentan cómo salió en cuatro actos.",
-        "Si el operativo se sostiene, se abren los veinticuatro capítulos. Si se cae a la mitad, te dice cuánto faltó y podés volver a intentarlo las veces que quieras, con cualquiera de los siete casos.",
+        "Si el operativo se sostiene, se abren los veinticuatro capítulos. Si se cae a la mitad, te dice cuánto faltó y podés volver a intentarlo las veces que quieras, con cualquiera de los ocho casos.",
         "El que evalúa no es un modelo de inteligencia artificial ni una persona: es un programa que lee el plan buscando las piezas de un operativo, y que descuenta si la solución pasa por pegarle a alguien, por ir de frente o por delegar en la justicia. Es decir: el mismo criterio de la serie. Nadie mira los capítulos sin haberse puesto, aunque sea diez minutos, en el lugar de los cuatro.",
       ],
     },

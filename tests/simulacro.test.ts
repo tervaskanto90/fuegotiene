@@ -100,9 +100,9 @@ test("un texto gigante no rompe nada", () => {
   assert.ok(MAX_PLAN < 10000);
 });
 
-test("los siete casos están completos y son distintos", () => {
-  assert.equal(casos.length, 7);
-  assert.equal(new Set(casos.map((c) => c.id)).size, 7);
+test("los ocho casos están completos y son distintos", () => {
+  assert.equal(casos.length, 8);
+  assert.equal(new Set(casos.map((c) => c.id)).size, 8);
   for (const c of casos) {
     assert.ok(c.titulo && c.cliente.includes(","), c.id);
     assert.ok(c.problema.length > 80 && c.objetivo.length > 20, c.id);

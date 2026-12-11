@@ -126,6 +126,19 @@ export const casos: Caso[] = [
       "Hugo tiene doce empleados y no aguanta otro mes así.",
     ],
   },
+  {
+    id: "club",
+    titulo: "La sede del club",
+    cliente: "Marta Iturralde, 66 años, profesora de tango",
+    problema:
+      "Hace cuarenta años que da clases en un club de barrio de Villa Ortúzar. Escuchó en el buffet que el presidente ya arregló vender la sede a una constructora, a espaldas de los socios. La asamblea que lo tiene que aprobar es en un mes.",
+    objetivo: "Que la venta se caiga y que el presidente se vaya del club por su cuenta, antes de la asamblea.",
+    limites: [
+      "Marta no tiene un papel: lo que sabe, lo escuchó detrás de una puerta.",
+      "El presidente tiene los votos de la comisión directiva y firmó un boleto con la constructora.",
+      "La constructora tiene otras tres obras en el barrio y no quiere escándalos.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {
@@ -388,8 +401,8 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
       : veredicto === "sale"
         ? `Se consigue lo que ${nombre} vino a buscar, pero queda un cabo suelto. En la oficina lo anotan: la próxima, ese cabo se ata antes.`
         : veredicto === "raspando"
-          ? `Algo se consigue, bastante menos de lo que se buscaba, y ${nombre} se va contento igual. El grupo sabe que zafó.`
-          : `No alcanza. ${nombre} vuelve a su casa con el mismo problema con el que vino, y esta vez sabiendo que alguien intentó ayudarlo.`;
+          ? `Algo se consigue, bastante menos de lo que se buscaba, y ${nombre} se va conforme igual. El grupo sabe que zafó.`
+          : `No alcanza. ${nombre} vuelve a su casa con el mismo problema con el que vino, y esta vez sabiendo que alguien lo intentó.`;
 
   return {
     puntaje,
