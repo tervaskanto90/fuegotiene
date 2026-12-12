@@ -569,6 +569,12 @@ Al agregar detectores, cuidado con el español: "Santos **arma** el
 operativo" no es un arma, y "amena**c**e" no lleva z. Los dos casos están en
 los tests.
 
+Las frases del desenlace que nombran al cliente conjugan con `v(uno,
+varios)`: los casos con cliente en plural ("Los Ferrari", "Los pibes de
+Ferretería Godoy") llevan `plural: true` y leen "vuelven a su casa", no
+"vuelve". Un caso nuevo con varios clientes lleva ese campo; una frase nueva
+que nombre al cliente pasa por `v()`. Lo cuida un test.
+
 **El juego es la puerta.** El puntaje no es sólo un número: de él dependen
 los capítulos. Cómo funciona, de punta a punta:
 

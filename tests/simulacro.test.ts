@@ -195,3 +195,41 @@ test("la cuenta de palabras avisa cuánto falta para que haya operativo", () => 
   assert.equal(evaluarPlan(caso, corto).veredicto, "vacio");
   assert.notEqual(evaluarPlan(caso, corto + " más").veredicto, "vacio");
 });
+
+test("los clientes en plural se conjugan en plural en todo el desenlace", () => {
+  // Juntamos los textos de muchos planes (vacío, flojo, a medias, completo,
+  // con variantes) para pasar por todas las frases que nombran al cliente.
+  const base = [
+    "Ravenna lo resuelve.",
+    `Hay que encontrarle la vuelta a este asunto sin hacer demasiado ruido ni complicarse la vida,
+     buscando que la cosa se acomode sola con el tiempo y que todo el mundo quede tranquilo al final.`,
+    `Ravenna se hace pasar por un inversor interesado en el local y le hace una oferta muy alta,
+     para que el dueño se entusiasme. Después no aparece más y el dueño se queda sin la cadena y sin él.`,
+    `Primero Medina investiga al dueño: a qué hora entra, con quién almuerza y qué deudas tiene. Ravenna
+     se hace pasar por un perito tasador y le habla con mucha calma, varias veces, hasta que acepta.`,
+    PLAN_COMPLETO,
+  ];
+  const planes = base.flatMap((p) => Array.from({ length: 12 }, (_, i) => `${p} Detalle ${i}.`));
+  const formas = {
+    uno: ["espera", "creía", "cree", "está", "recibe", "vino", "se va conforme", "vuelve"],
+    varios: ["esperan", "creían", "creen", "están", "reciben", "vinieron", "se van conformes", "vuelven"],
+  };
+  const vistas = new Set<string>();
+  for (const c of casos) {
+    const nombre = c.cliente.split(",")[0];
+    const textos = planes.flatMap((p) => {
+      const r = evaluarPlan(c, p);
+      return [...r.fases.map((f) => f.texto), r.nota];
+    });
+    const mal = c.plural ? formas.uno : formas.varios;
+    const bien = c.plural ? formas.varios : formas.uno;
+    for (const t of textos) {
+      for (const f of mal) assert.ok(!t.includes(`${nombre} ${f} `) && !t.includes(`${nombre} ${f}.`), `${c.id}: "${nombre} ${f}" en: ${t}`);
+      assert.ok(!t.includes(c.plural ? `contó ${nombre}` : `contaron ${nombre}`), `${c.id}: ${t}`);
+      if (c.plural) for (const f of bien) if (t.includes(`${nombre} ${f}`)) vistas.add(f);
+    }
+  }
+  // Que el recorrido haya pasado de verdad por las frases en plural.
+  for (const f of ["esperan", "vuelven", "se van conformes", "vinieron"]) assert.ok(vistas.has(f), `nunca salió "${f}"`);
+  assert.deepEqual(casos.filter((c) => c.plural).map((c) => c.id).sort(), ["masters", "terreno"]);
+});

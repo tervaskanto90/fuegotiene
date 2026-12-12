@@ -11,6 +11,8 @@ export type Caso = {
   id: string;
   titulo: string;
   cliente: string;
+  /** El cliente son varios ("Los Ferrari"): el desenlace conjuga en plural. */
+  plural?: boolean;
   problema: string;
   objetivo: string;
   limites: string[];
@@ -65,6 +67,7 @@ export const casos: Caso[] = [
     id: "masters",
     titulo: "Los másters de la banda",
     cliente: "Los pibes de Ferretería Godoy, banda de Lanús",
+    plural: true,
     problema:
       "Grabaron un disco entero con un productor que ahora dice que las cintas son de él, que las pagó y que si las quieren, las compren. Pide una cifra que no tienen.",
     objetivo: "Recuperar las cintas sin pagarle, y que el productor no vuelva a hacérselo a otro.",
@@ -104,6 +107,7 @@ export const casos: Caso[] = [
     id: "terreno",
     titulo: "El alambrado que se movió",
     cliente: "Los Ferrari, matrimonio, un terreno en Luján",
+    plural: true,
     problema:
       "Ahorraron quince años para comprar un lote. El vecino les corrió el alambrado treinta metros adentro y dice que siempre estuvo ahí. Tiene un plano viejo que, mirado rápido, le da la razón.",
     objetivo: "Que el vecino devuelva los treinta metros y firme, sin juicio de por medio.",
@@ -270,6 +274,9 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
   /** Semilla propia de cada fase, para que dos planes distintos no caigan siempre en la misma variante. */
   const sem = (fase: string) => hash(`${caso.id}:${fase}:${texto}`);
 
+  /** Singular o plural según el cliente: "Aníbal espera", "Los Ferrari esperan". */
+  const v = (uno: string, varios: string) => (caso.plural ? varios : uno);
+
   if (palabras < MINIMO_PALABRAS) {
     return {
       puntaje: 0,
@@ -278,7 +285,7 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
       fases: [
         {
           titulo: "la reunión",
-          texto: `Santos escucha, mira el papel y lo apoya en la mesa. "Esto no es un plan, es una intención. ¿Quién entra, con qué cara, qué día y cómo salimos?" ${caso.cliente.split(",")[0]} espera. Nadie se mueve.`,
+          texto: `Santos escucha, mira el papel y lo apoya en la mesa. "Esto no es un plan, es una intención. ¿Quién entra, con qué cara, qué día y cómo salimos?" ${caso.cliente.split(",")[0]} ${v("espera", "esperan")}. Nadie se mueve.`,
         },
       ],
       tuvo: [],
@@ -310,14 +317,14 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
       ? elegir(
           [
             `Medina se toma cuatro días. Vuelve con horarios, un par de nombres y una deuda vieja que nadie había mirado. "Todo el mundo tiene una hora del día en la que está solo", dice, y marca esa hora en el cuaderno.`,
-            `Medina sale a mirar. Anota a qué hora entra, con quién almuerza, qué le gusta que le digan. Al tercer día aparece la grieta, y no es la que ${nombre} creía que era.`,
+            `Medina sale a mirar. Anota a qué hora entra, con quién almuerza, qué le gusta que le digan. Al tercer día aparece la grieta, y no es la que ${nombre} ${v("creía", "creían")} que era.`,
             `Medina vuelve con una carpeta flaca y una sola frase subrayada. Santos la lee dos veces. "Con esto alcanza", dice, y recién ahí empieza a escribir el operativo.`,
           ],
           sem("estudio-a"),
         )
       : elegir(
           [
-            `Se arranca sin estudiar al otro. Santos pregunta dos veces si alguien sabe cómo se mueve el tipo y nadie contesta. Se sigue igual, con el plan apoyado en lo que contó ${nombre}, que es lo que ${nombre} cree, no lo que pasa.`,
+            `Se arranca sin estudiar al otro. Santos pregunta dos veces si alguien sabe cómo se mueve el tipo y nadie contesta. Se sigue igual, con el plan apoyado en lo que ${v("contó", "contaron")} ${nombre}, que es lo que ${nombre} ${v("cree", "creen")}, no lo que pasa.`,
             `Nadie salió a averiguar nada. El operativo empieza sabiendo del otro lo mismo que sabe cualquiera: el nombre y poco más.`,
           ],
           sem("estudio-b"),
@@ -343,7 +350,7 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
             : elegir(
                 [
                   `No se monta nada. El plan pide que el otro cambie de opinión solo, mirando la misma realidad de siempre.`,
-                  `Sin utilería y sin personaje, lo único que hay para ofrecerle al otro es una conversación. Ya hubo conversaciones: por eso ${nombre} está acá.`,
+                  `Sin utilería y sin personaje, lo único que hay para ofrecerle al otro es una conversación. Ya hubo conversaciones: por eso ${nombre} ${v("está", "están")} acá.`,
                 ],
                 sem("montaje-sin"),
               ),
@@ -385,7 +392,7 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
     texto: tiene("salida")
       ? elegir(
           [
-            `El viernes a la mañana la oficina no existe más. El teléfono da ocupado para siempre y el cartel está en el baúl del auto de Lamponne. ${nombre} recibe un llamado de veinte segundos y nunca más los ve.`,
+            `El viernes a la mañana la oficina no existe más. El teléfono da ocupado para siempre y el cartel está en el baúl del auto de Lamponne. ${nombre} ${v("recibe", "reciben")} un llamado de veinte segundos y nunca más los ${v("ve", "ven")}.`,
             `Se levanta todo antes de que nadie pregunte nada. Queda el resultado y no queda ninguno de los cuatro: es la única forma de que el resultado dure.`,
             `Lamponne carga la última caja a las seis de la mañana. Para el mediodía, el lugar donde estuvo la oficina se alquila otra vez, y nadie recuerda quién estaba antes.`,
           ],
@@ -399,10 +406,10 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
     veredicto === "redondo"
       ? `${logro.charAt(0).toUpperCase()}${logro.slice(1)} Sin ruido y sin que el otro sepa nunca que hubo un operativo. Santos no dice nada, que es como dice que estuvo bien.`
       : veredicto === "sale"
-        ? `Se consigue lo que ${nombre} vino a buscar, pero queda un cabo suelto. En la oficina lo anotan: la próxima, ese cabo se ata antes.`
+        ? `Se consigue lo que ${nombre} ${v("vino", "vinieron")} a buscar, pero queda un cabo suelto. En la oficina lo anotan: la próxima, ese cabo se ata antes.`
         : veredicto === "raspando"
-          ? `Algo se consigue, bastante menos de lo que se buscaba, y ${nombre} se va conforme igual. El grupo sabe que zafó.`
-          : `No alcanza. ${nombre} vuelve a su casa con el mismo problema con el que vino, y esta vez sabiendo que alguien lo intentó.`;
+          ? `Algo se consigue, bastante menos de lo que se buscaba, y ${nombre} ${v("se va conforme", "se van conformes")} igual. El grupo sabe que zafó.`
+          : `No alcanza. ${nombre} ${v("vuelve", "vuelven")} a su casa con el mismo problema con el que ${v("vino", "vinieron")}, y esta vez sabiendo que alguien lo intentó.`;
 
   return {
     puntaje,
