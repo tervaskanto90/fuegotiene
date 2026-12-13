@@ -143,6 +143,19 @@ export const casos: Caso[] = [
       "La constructora tiene otras tres obras en el barrio y no quiere escándalos.",
     ],
   },
+  {
+    id: "poliza",
+    titulo: "La letra chica",
+    cliente: "Rosa Medina, 58 años, kiosquera",
+    problema:
+      "Una noche de tormenta se le inundó el kiosco de Floresta y perdió toda la mercadería y la heladera. Pagó el seguro todos los meses durante once años. La aseguradora rechazó el siniestro por una cláusula de la página catorce que nadie le leyó nunca.",
+    objetivo: "Que la aseguradora le pague el siniestro entero y deje de rechazar a otros con la misma cláusula.",
+    limites: [
+      "La póliza la firmó ella: la cláusula existe y es legal.",
+      "El gerente de siniestros cobra un premio por cada reclamo que rechaza.",
+      "Un juicio tarda años y Rosa necesita reabrir este mes.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {
@@ -401,10 +414,12 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
       : `No se previó cómo desaparecer. Queda un teléfono que alguien puede volver a marcar, una cara que alguien puede volver a reconocer y, sobre todo, la pregunta de qué fue todo eso. Los operativos que no terminan de cerrarse se reabren solos.`,
   });
 
-  const logro = caso.objetivo.replace(/^Que /, "");
+  // El objetivo va entero, con su "Que": sacárselo dejaba un subjuntivo suelto
+  // ("El dueño renueve el contrato…").
+  const logro = caso.objetivo.charAt(0).toLowerCase() + caso.objetivo.slice(1);
   const nota =
     veredicto === "redondo"
-      ? `${logro.charAt(0).toUpperCase()}${logro.slice(1)} Sin ruido y sin que el otro sepa nunca que hubo un operativo. Santos no dice nada, que es como dice que estuvo bien.`
+      ? `Se consigue lo que se buscaba: ${logro} Sin ruido y sin que el otro sepa nunca que hubo un operativo. Santos no dice nada, que es como dice que estuvo bien.`
       : veredicto === "sale"
         ? `Se consigue lo que ${nombre} ${v("vino", "vinieron")} a buscar, pero queda un cabo suelto. En la oficina lo anotan: la próxima, ese cabo se ata antes.`
         : veredicto === "raspando"
