@@ -222,7 +222,7 @@ export default function Juego({ puerta }: Props) {
               style={{ "--i": i } as React.CSSProperties}
               onClick={() => elegirCaso(c.id)}
             >
-              {c.titulo}
+              <span className="caso-chip__titulo">{c.titulo}</span>
               {mejor !== undefined && (
                 <span className={`caso-chip__mejor num${mejor >= puerta.minimo ? " caso-chip__mejor--paso" : ""}`}>
                   <span className="solo-lector">, tu mejor puntaje: </span>

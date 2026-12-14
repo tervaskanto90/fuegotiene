@@ -509,6 +509,11 @@ pelear con la especificidad.
   quién la hizo. Mismo mecanismo que el salto a la temporada 2, con
   `.seccion--ancla`: su `scroll-margin-top` suma los 14 px que `Revelar`
   corre la sección mientras no se ve (si no, el título cae bajo la cabecera).
+- **Los casos del juego, en dos columnas.** Abajo de 560 px los chips van en
+  una grilla de dos columnas parejas (el título puede partirse, el puntaje a
+  la derecha): a lo ancho, nueve chips caían en seis a nueve renglones
+  desparejos y empujaban el caso una pantalla más abajo. Ahora son cinco
+  renglones en cualquier teléfono; un caso nuevo suma medio renglón.
 - En `/juego`, "con ctrl + enter también arranca" se esconde con
   `hover: none` y `pointer: coarse`: en un teléfono no hay ctrl.
 - `/estado` tiene la única tabla ancha del sitio. Va envuelta en

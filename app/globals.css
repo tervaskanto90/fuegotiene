@@ -2192,6 +2192,30 @@ kbd {
 .caso-chip__mejor--paso {
   color: var(--mint);
 }
+/* En el teléfono, nueve chips a lo ancho caían en seis a nueve renglones
+   desparejos (304 px a 390, 460 a 320 con puntajes) y empujaban el caso y
+   el plan una pantalla más abajo. Ahí van en dos columnas parejas: el
+   título puede partirse en dos renglones y el puntaje queda a la derecha. */
+@media (max-width: 560px) {
+  .casos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .caso-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .caso-chip__mejor {
+    flex: none;
+    margin-left: 0;
+  }
+}
 /* "Pasaste 3 de los nueve casos…": la suma de los chips, en una línea gris
    debajo de ellos (lib/mejores.ts, textoCuenta). Sólo si se jugó alguno. */
 .casos-cuenta {
