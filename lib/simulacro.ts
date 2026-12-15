@@ -205,7 +205,8 @@ const SENALES: Senal[] = [
     id: "contingencia",
     etiqueta: "algo previsto por si se cae",
     peso: 10,
-    re: /si sale mal|por las dudas|plan b|si no funciona|si sospecha|si pregunta|si falla|prever|respaldo|por si acaso|alternativa/i,
+    // "si sospecha", y también con sujeto: "si el gerente sospecha", "si alguien pregunta".
+    re: /si sale mal|por las dudas|plan b|si no funciona|\bsi\s+(?:[a-záéíóúñ]+\s+){0,2}(?:sospecha|pregunta|desconf(?:í|i)a)|si falla|prever|respaldo|por si acaso|alternativa/i,
   },
 ];
 

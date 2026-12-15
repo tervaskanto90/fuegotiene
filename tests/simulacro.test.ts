@@ -243,3 +243,17 @@ test("los clientes en plural se conjugan en plural en todo el desenlace", () => 
   for (const f of ["esperan", "vuelven", "se van conformes", "vinieron"]) assert.ok(vistas.has(f), `nunca salió "${f}"`);
   assert.deepEqual(casos.filter((c) => c.plural).map((c) => c.id).sort(), ["masters", "terreno"]);
 });
+
+test("la contingencia se reconoce también con sujeto: 'si el gerente sospecha'", () => {
+  const base = `Medina investiga al gerente una semana. Lamponne arma una oficina con credenciales y Ravenna se hace
+pasar por auditora. Primero pide los reclamos, después habla con el directorio. Al final se cierra la oficina y no queda rastro.`;
+  const sin = evaluarPlan(caso, base);
+  assert.ok(sin.falto.includes("algo previsto por si se cae"));
+  for (const frase of ["Si el gerente sospecha, la auditoría se posterga.", "Si alguien pregunta, atiende Lamponne.", "Si la jefa desconfía, se corta."]) {
+    const con = evaluarPlan(caso, `${base} ${frase}`);
+    assert.ok(con.tuvo.includes("algo previsto por si se cae"), frase);
+    assert.ok(con.puntaje > sin.puntaje, frase);
+  }
+  // "sin preguntar" no es prever nada.
+  assert.ok(evaluarPlan(caso, `${base} Entra sin preguntar.`).falto.includes("algo previsto por si se cae"));
+});
