@@ -1,0 +1,71 @@
+// Cómo lo armaría Santos: un operativo posible para cada caso del juego.
+//
+// Se muestra en el desenlace sólo cuando el plan propio ya pasó ese caso
+// (puntaje >= mínimo): quien lo lee ya tiene la puerta abierta, así que no
+// regala la entrada. No es "la respuesta": es otra forma de resolverlo, para
+// comparar con la propia. Escrito acá, no copiado de ningún capítulo.
+//
+// Cada uno tiene que sacar 100 con evaluarPlan y no caer en ninguna pena: lo
+// cuida tests/modelos.test.ts. Si se agrega un caso, se agrega su modelo.
+
+export const modelos: Record<string, string[]> = {
+  panaderia: [
+    "Medina estudia al dueño una semana: a qué escribano va, en qué café se sienta, a quién le quiere ganar. Es vanidoso y vive de las rentas: hay que ofrecerle algo que le cuide el ego y el bolsillo a la vez.",
+    "Lamponne arma una consultora inmobiliaria con oficina, tarjetas y un informe con membrete. Ravenna se hace pasar por un tasador que trabajó para la cadena de café y le comenta, como quien no quiere la cosa, que la cadena está cerrando locales en todo el país: el que firma con ellos se queda en un año con el local vacío.",
+    "Después entra Santos, como comprador de propiedades que quiere el edificio entero, pero sólo con el inquilino histórico adentro: treinta años de panadería es lo que le da valor a la esquina. El dueño, que nunca perdió un peso, renueva con Aníbal a un precio razonable para no espantar la venta, y cree que fue idea suya.",
+    "Mientras, Medina sigue al dueño y Lamponne atiende el teléfono de la consultora. Si sospecha, el comprador se retira ofendido y deja la oferta por escrito, que alcanza para que dude. Al final se levanta todo, la consultora desaparece y el dueño no se entera nunca de que hubo un operativo.",
+  ],
+  diploma: [
+    "Primero, Medina averigua todo sobre la jefa nueva de Recursos Humanos: de dónde viene, a quién le reporta y qué quiere mostrar en sus primeros meses.",
+    "Lamponne monta una consultora de gestión de personal con oficina, credenciales y formularios propios. Ravenna se presenta como auditora externa contratada por el directorio y le propone a la jefa algo que la hace quedar mejor que pedir papeles: evaluar al personal jerárquico por desempeño, no por títulos, como hacen las multinacionales.",
+    "Después, Santos arma la evaluación para que mire lo que Carla sí tiene: seis años de resultados medidos. Carla sale arriba de todo, y el pedido de títulos para el personal con antigüedad queda sin efecto porque la jefa ya tiene algo mejor que presentar.",
+    "Si la jefa pregunta por la consultora, hay un teléfono que atiende Lamponne. Cuando el informe está entregado se cierra la oficina, nos borramos, y Carla sigue trabajando sin que nadie le vuelva a pedir nada.",
+  ],
+  masters: [
+    "Medina estudia al productor: sus horarios en el estudio de Villa Crespo, con quién trabaja, qué le importa. Aparece la grieta: se muere por producir a una banda conocida.",
+    "Lamponne arma la oficina de un sello extranjero, con contratos con membrete, tarjetas y un catálogo de bandas. Ravenna se presenta como la enviada del sello, que busca un productor local para sus artistas. Hay una sola condición, política de la casa: el sello no trabaja con nadie que se quede con las cintas de un artista.",
+    "Primero lo tienta con el contrato. Después, en la segunda reunión, Medina deja caer que el sello sabe lo de Ferretería Godoy. El productor, para no perder el negocio, les devuelve las cintas a los pibes esa misma semana y firma que nunca fueron suyas. Lamponne atiende el teléfono del sello y Santos maneja los tiempos.",
+    "Si sospecha, Ravenna corta la negociación y el sello se va con otro productor. Al final la oficina desaparece y el sello no vuelve a llamar: él se queda esperando un contrato que no existe, y aprende que quedarse con cintas ajenas sale caro.",
+  ],
+  tratamiento: [
+    "Medina investiga el instituto: quién es el dueño que nunca aparece, cuántos jubilados compraron el tratamiento y adónde va la plata.",
+    "Lamponne monta un fondo de inversión en salud con oficina, folletos y credenciales. Ravenna se hace pasar por la representante de un inversor que quiere comprar el instituto entero, pero con la cartera de pacientes limpia: ni un reclamo pendiente que pueda terminar en los diarios.",
+    "Para cerrar, el dueño tiene que aparecer en persona. Primero devuelve la plata de todos los reclamos, el de Nélida incluido, para sanear la cartera. Después el fondo pide un peritaje del aparato; Santos se presenta como perito y el informe dice lo que es: nada. El instituto deja de venderlo para no espantar la compra.",
+    "Si el dueño sospecha, el fondo se retira y deja el informe, que lo inquieta igual. Al final se cierra la oficina, Nélida recibe su plata y nadie de la familia se entera.",
+  ],
+  ascenso: [
+    "Medina estudia al jefe y al directorio: quién manda, qué preguntan siempre y qué partes del informe el jefe no sabría explicar.",
+    "Lamponne arma una consultora internacional con oficina, tarjetas y un pedido formal con membrete: quieren contratar al autor del informe para replicarlo en otras filiales. Ravenna se hace pasar por la socia a cargo.",
+    "Primero la consultora le pide al jefe una reunión técnica. El día de la reunión, Ravenna le hace las preguntas que sólo puede contestar quien escribió los borradores; el jefe no sabe y tiene que llamar a Ruiz, que contesta todo sin apuro. Una semana antes del directorio, la consultora le escribe al presidente para agradecerle a Ruiz con nombre y apellido.",
+    "Ruiz no dice una palabra: queda como el que sabía, no como el resentido. Si el jefe sospecha, la consultora pide disculpas por la confusión y deja el pedido en pie. Al final nos borramos y de la consultora no queda rastro.",
+  ],
+  terreno: [
+    "Medina averigua todo del vecino: de dónde salió el plano viejo, qué le hizo al otro lindero y qué le importa de lo que se diga en el pueblo.",
+    "Lamponne monta una cuadrilla de catastro provincial: camioneta con logo, uniformes, credenciales y formularios. Ravenna se hace pasar por la agrimensora a cargo de un relevamiento satelital que se está haciendo en todo Luján.",
+    "El martes a las nueve, Ravenna y Lamponne miden todos los lotes de la cuadra, el del vecino también, con equipo y planos nuevos. Después Ravenna le avisa a solas que su alambrado está treinta metros corrido y que el relevamiento va a ser público: si lo corrige ahora y firma el acta de conformidad, queda como un vecino prolijo. Santos, mientras, prepara el acta.",
+    "Si pregunta de más, hay un número de la oficina que atiende Medina. Cuando firma y corre el alambrado, se levanta todo: la camioneta desaparece y en el pueblo nadie tiene de qué hablar.",
+  ],
+  resena: [
+    "Medina estudia al crítico: qué come, a quién sigue, qué le importa. Lo que más cuida es la fama de insobornable que vende.",
+    "Lamponne monta una productora de televisión con oficina, credenciales y una cámara. Ravenna se hace pasar por la productora de un programa de cocina que lo quiere de jurado, siempre que su nombre esté limpio.",
+    "Primero lo invitan a un casting en la oficina. Después, Santos, que hace de dueño del canal, le pregunta en confianza si hay algo en su pasado que pueda salir al aire, porque la producción revisa todo. El crítico, para quedarse con el programa, publica por su cuenta un video desdiciéndose de lo de Hugo y anuncia que nunca cobra reseñas. Lamponne graba y Medina sigue las redes.",
+    "Si sospecha, el programa se posterga y le queda la duda. Al final la productora desaparece, el teléfono da ocupado y el crítico no se entera nunca de que no había programa.",
+  ],
+  club: [
+    "Medina investiga a la constructora y al presidente: el boleto, los votos de la comisión directiva y las otras obras que la empresa tiene en el barrio.",
+    "Lamponne arma la oficina de una fundación de patrimonio, con papeles, sello y credenciales. Ravenna se presenta como inspectora de patrimonio histórico y visita la sede para catalogarla: el edificio podría quedar protegido.",
+    "Primero, a la constructora le llega un informe con membrete que dice que la sede está en trámite de protección; como no quiere escándalos, se baja del boleto. Después, Santos se hace pasar por abogado de la constructora y le hace saber al presidente que la empresa le va a pedir cuentas a él por lo que prometió. Antes de la asamblea, el presidente renuncia por motivos personales.",
+    "Si alguien pregunta por la inspectora, hay un teléfono que atiende Lamponne. Al final se levanta todo, no queda rastro, y Marta sigue dando clases en la misma sede.",
+  ],
+  poliza: [
+    "Medina averigua todo sobre el gerente de siniestros: cuánto cobra de premio, a quién le rinde cuentas y qué podría hacerle perder el puesto.",
+    "Lamponne monta una consultora de auditoría del sector seguros, con oficina, credenciales y formularios con membrete. Ravenna se hace pasar por la auditora que manda la reaseguradora, la empresa que le cubre las espaldas a la aseguradora.",
+    "Primero, la auditora pide revisar los reclamos rechazados por la cláusula de la página catorce. Después le avisa al directorio que, si siguen rechazando por esa cláusula, la reaseguradora deja de cubrirlos. El gerente, para no perder el premio ni el puesto, paga el siniestro de Rosa entero esa misma semana y la cláusula sale de las pólizas nuevas. Santos maneja los tiempos para que Rosa reabra este mes.",
+    "Si el gerente sospecha, la auditoría se posterga y deja un informe por escrito. Al final se cierra la oficina, el teléfono no atiende más y nadie se entera de que hubo un operativo.",
+  ],
+};
+
+/** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */
+export function modeloDe(casoId: string): string[] {
+  return modelos[casoId] ?? [];
+}

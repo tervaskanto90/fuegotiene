@@ -287,6 +287,9 @@ lib/reparto.ts            quién actuó en cada capítulo + las caras que vuelve
 data/reparto.json         463 nombres, de la lista de Wikipedia. Datos, no texto.
 lib/origen.ts             el relato de por qué existe el sitio. Cinco capítulos.
 lib/simulacro.ts          casos del juego + motor que puntúa y narra
+lib/modelos.ts            "cómo lo armaría Santos": un operativo modelo por caso,
+                          que se abre en el desenlace sólo si el plan pasó ese
+                          caso. Cada uno saca 100 (tests/modelos.test.ts)
 lib/compartir.ts          el texto para compartir un resultado del juego (caso y
                           puntaje, nunca el plan) y compartir(): hoja del sistema
                           o portapapeles
@@ -644,6 +647,12 @@ hacen falta para que haya operativo ("6 palabras; faltan 19 para que sea un
 operativo", `textoPalabras` en `lib/simulacro.ts`, con el mismo
 `MINIMO_PALABRAS` que decide "vacío"): antes el piso no se veía y quien
 mandaba tres renglones gastaba el intento en un 0. No bloquea el botón.
+
+Si el plan pasó el caso (70 o más en ese intento), el desenlace trae cerrado
+"ver cómo lo armaría Santos": otro operativo posible para ese caso, escrito acá
+(`lib/modelos.ts`). Sólo a quien ya pasó, para que no regale la puerta, y sin
+ladrillo. **Un caso nuevo lleva su modelo**: el test falla si falta uno o si no
+saca 100.
 
 Al tocar "corregir el plan" el desenlace se va, pero lo que le faltó al último
 plan de ese caso queda debajo del texto (`.repaso`, en memoria: se pierde al

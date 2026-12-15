@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, enLetras, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
+import { modeloDe } from "@/lib/modelos";
 import { textoSigueAbierta, type EstadoPuerta } from "@/lib/puerta";
 import { casos, contarPalabras, MAX_PLAN, textoPalabras, type Resultado } from "@/lib/simulacro";
 
@@ -412,6 +413,29 @@ export default function Juego({ puerta }: Props) {
               {sigueAbierta}
             </p>
           )}
+
+          {/* Otro operativo posible para este caso, sólo para quien ya lo pasó:
+              a esa altura la puerta está abierta y no regala nada. Cerrado
+              de entrada, para que no tape el desenlace propio. */}
+          {resultado.veredicto !== "vacio" &&
+            resultado.puntaje >= (resultado.puerta?.minimo ?? puerta.minimo) &&
+            modeloDe(caso.id).length > 0 && (
+              <details
+                key={`${caso.id}:${resultado.puntaje}`}
+                className="modelo"
+                style={{ "--i": resultado.fases.length + 3 } as React.CSSProperties}
+              >
+                <summary>ver cómo lo armaría Santos</summary>
+                <div className="modelo__cuerpo">
+                  <p className="modelo__aviso muted">
+                    Otro operativo posible para este mismo caso. No es la respuesta: el tuyo ya salió.
+                  </p>
+                  {modeloDe(caso.id).map((parrafo, i) => (
+                    <p key={i}>{parrafo}</p>
+                  ))}
+                </div>
+              </details>
+            )}
 
           <div className="desenlace__pie" style={{ "--i": resultado.fases.length + 3 } as React.CSSProperties}>
             <button

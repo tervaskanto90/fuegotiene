@@ -2143,6 +2143,63 @@ kbd {
   font-size: 15px;
 }
 
+/* "ver cómo lo armaría Santos": otro operativo para el caso, cerrado de
+   entrada. Sin ladrillo: el desenlace ya tiene su botón. */
+.modelo {
+  animation: entrar 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 260ms + 200ms);
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  max-width: 74ch;
+}
+.modelo summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--bone);
+  font-size: 15px;
+  background: var(--ink-2);
+  border-radius: var(--radio);
+  transition: background 160ms ease;
+}
+.modelo summary::-webkit-details-marker {
+  display: none;
+}
+.modelo summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  flex: none;
+}
+.modelo[open] summary::before {
+  transform: rotate(45deg);
+}
+.modelo summary:hover {
+  background: color-mix(in srgb, var(--line) 30%, var(--ink-2));
+}
+.modelo[open] summary {
+  border-radius: var(--radio) var(--radio) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.modelo__cuerpo {
+  padding: 14px 16px 6px;
+}
+.modelo__cuerpo p {
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.modelo__aviso {
+  font-size: 14px;
+}
+
 .candado {
   width: 9px;
   height: 11px;
@@ -2735,6 +2792,7 @@ kbd {
   .filtro__opcion,
   .reparto__cap summary,
   .caras__cara summary,
+  .modelo summary,
   .donde__cap,
   .wordmark {
     min-height: 44px;
