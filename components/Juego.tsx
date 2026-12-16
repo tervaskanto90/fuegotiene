@@ -367,8 +367,19 @@ export default function Juego({ puerta }: Props) {
                   <h4 className="mint">el plan tuvo</h4>
                   <ul>
                     {resultado.tuvo.map((t) => (
-                      <li key={t}>{t}</li>
+                      <li key={t}>
+                        {t}{" "}
+                        <Puntos valor={resultado.puntos?.[t]} />
+                      </li>
                     ))}
+                    {/* El largo suma hasta 10; si ya están los siete elementos,
+                        el puntaje topea en 100 y nombrarlo no explica nada. */}
+                    {resultado.detalle > 0 && resultado.falto.length > 0 && (
+                      <li>
+                        el detalle del plan{" "}
+                        <Puntos valor={resultado.detalle} />
+                      </li>
+                    )}
                   </ul>
                 </div>
               )}
@@ -377,7 +388,10 @@ export default function Juego({ puerta }: Props) {
                   <h4>le faltó</h4>
                   <ul>
                     {resultado.falto.map((t) => (
-                      <li key={t}>{t}</li>
+                      <li key={t}>
+                        {t}{" "}
+                        <Puntos valor={resultado.puntos?.[t]} falta />
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -500,5 +514,21 @@ export default function Juego({ puerta }: Props) {
         </section>
       )}
     </>
+  );
+}
+
+/**
+ * Lo que vale cada renglón del balance: "+16" si el plan lo tuvo, "vale 16"
+ * si le faltó (lo que sumaría) y "−60" si es una pena. Sin dato, nada.
+ */
+function Puntos({ valor, falta = false }: { valor?: number; falta?: boolean }) {
+  if (valor === undefined || valor === 0) return null;
+  const texto = valor < 0 ? `−${-valor}` : falta ? `vale ${valor}` : `+${valor}`;
+  return (
+    <span
+      className={`balance__puntos num${valor < 0 ? " balance__puntos--pena" : falta ? "" : " balance__puntos--suma"}`}
+    >
+      {texto}
+    </span>
   );
 }

@@ -257,3 +257,35 @@ pasar por auditora. Primero pide los reclamos, después habla con el directorio.
   // "sin preguntar" no es prever nada.
   assert.ok(evaluarPlan(caso, `${base} Entra sin preguntar.`).falto.includes("algo previsto por si se cae"));
 });
+
+test("el balance dice cuánto vale cada cosa, y la cuenta cierra", () => {
+  const sumaDe = (r: ReturnType<typeof evaluarPlan>) =>
+    r.tuvo.reduce((s, t) => s + r.puntos[t], 0) +
+    r.detalle +
+    r.falto.filter((f) => r.puntos[f] < 0).reduce((s, f) => s + r.puntos[f], 0);
+  const planes = [
+    PLAN_COMPLETO.split(/(?<=[.:])\s+/).slice(0, 5).join(" "),
+    PLAN_COMPLETO.split(/(?<=[.:])\s+/).slice(0, 4).join(" "),
+    `Ravenna se hace pasar por un inversor interesado en el local y le hace una oferta muy alta,
+     para que el dueño se entusiasme. Después no aparece más y el dueño se queda sin la cadena y sin él.`,
+    `${PLAN_COMPLETO} Si no afloja lo amenazamos y le pegamos un susto.`,
+    `${PLAN_COMPLETO} Igual primero hay que hablar con él y decirle la verdad.`,
+  ];
+  for (const plan of planes) {
+    const r = evaluarPlan(caso, plan);
+    for (const t of [...r.tuvo, ...r.falto]) assert.equal(typeof r.puntos[t], "number", t);
+    for (const t of r.tuvo) assert.ok(r.puntos[t] > 0, t);
+    assert.ok(r.detalle >= 0 && r.detalle <= 10);
+    // Sin tope ni piso, los renglones suman el puntaje que se ve.
+    const suma = sumaDe(r);
+    if (suma > 0 && suma < 100) assert.equal(suma, r.puntaje, plan.slice(0, 40));
+  }
+  // Las penas restan.
+  const violento = evaluarPlan(caso, planes[3]);
+  const pena = violento.falto.find((f) => /violencia/.test(f))!;
+  assert.ok(violento.puntos[pena] < 0);
+  // Lo que falta dice cuánto sumaría: los siete elementos valen 100 entre todos.
+  const vacio = evaluarPlan(caso, "");
+  assert.equal(vacio.falto.reduce((s, f) => s + vacio.puntos[f], 0), 100);
+  assert.equal(vacio.detalle, 0);
+});

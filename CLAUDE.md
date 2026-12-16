@@ -648,6 +648,14 @@ operativo", `textoPalabras` en `lib/simulacro.ts`, con el mismo
 `MINIMO_PALABRAS` que decide "vacío"): antes el piso no se veía y quien
 mandaba tres renglones gastaba el intento en un 0. No bloquea el botón.
 
+El balance del desenlace dice cuánto vale cada renglón: "+16" en lo que el
+plan tuvo, "vale 14" en lo que le faltó (lo que sumaría) y "−60" en las
+penas; si no llegó a 100, también "el detalle del plan +2", lo que sumó el
+largo. Con eso la cuenta cierra con el puntaje y quien quedó a 8 del mínimo
+ve qué renglón le alcanza (`puntos` y `detalle` en el `Resultado` de
+`evaluarPlan`; un test exige que la suma dé el puntaje). Los pesos ya no son
+secreto: el puntaje lo sigue decidiendo el servidor.
+
 Si el plan pasó el caso (70 o más en ese intento), el desenlace trae cerrado
 "ver cómo lo armaría Santos": otro operativo posible para ese caso, escrito acá
 (`lib/modelos.ts`). Sólo a quien ya pasó, para que no regale la puerta, y sin

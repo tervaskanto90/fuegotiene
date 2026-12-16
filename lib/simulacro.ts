@@ -29,6 +29,14 @@ export type Resultado = {
   fases: Fase[];
   tuvo: string[];
   falto: string[];
+  /**
+   * Cuánto vale cada etiqueta de `tuvo` y `falto`: lo que suma cada elemento
+   * del operativo (tenga o no) y, en negativo, lo que descuenta cada pena. Es
+   * lo que deja ver en el desenlace qué corregir para llegar al mínimo.
+   */
+  puntos: Record<string, number>;
+  /** Lo que sumó el largo del plan (de 0 a 10), aparte de los elementos. */
+  detalle: number;
   nota: string;
 };
 
@@ -304,6 +312,8 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
       ],
       tuvo: [],
       falto: SENALES.map((s) => s.etiqueta),
+      puntos: Object.fromEntries(SENALES.map((s) => [s.etiqueta, s.peso])),
+      detalle: 0,
       nota: "Escribí el operativo con un poco más de detalle: quién se hace pasar por quién, qué se monta y en qué orden pasan las cosas.",
     };
   }
@@ -314,7 +324,8 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
 
   let puntaje = presentes.reduce((suma, s) => suma + s.peso, 0);
   // Un plan detallado suma algo, pero la extensión sola no alcanza.
-  puntaje += Math.min(10, Math.floor(palabras / 30));
+  const detalle = Math.min(10, Math.floor(palabras / 30));
+  puntaje += detalle;
   puntaje -= penas.reduce((suma, p) => suma + p.peso, 0);
   puntaje = Math.max(0, Math.min(100, puntaje));
 
@@ -434,6 +445,11 @@ export function evaluarPlan(caso: Caso, plan: string): Resultado {
     fases,
     tuvo: presentes.map((s) => s.etiqueta),
     falto: [...ausentes.map((s) => s.etiqueta), ...penas.map((p) => p.etiqueta)],
+    puntos: Object.fromEntries([
+      ...SENALES.map((s) => [s.etiqueta, s.peso] as const),
+      ...penas.map((p) => [p.etiqueta, -p.peso] as const),
+    ]),
+    detalle,
     nota,
   };
 }

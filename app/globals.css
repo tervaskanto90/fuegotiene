@@ -2550,6 +2550,20 @@ kbd {
   color: var(--muted);
   font-size: 15px;
 }
+/* Lo que vale cada renglón: chico y al lado, para que se lea la lista y
+   después la cuenta. La pena en papel, que se note sin sumar otro color. */
+.balance__puntos {
+  margin-left: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.balance__puntos--suma {
+  color: var(--mint);
+}
+.balance__puntos--pena {
+  color: var(--bone);
+}
 .desenlace__pie {
   display: flex;
   align-items: center;
