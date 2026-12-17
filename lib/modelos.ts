@@ -63,6 +63,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, la auditora pide revisar los reclamos rechazados por la cláusula de la página catorce. Después le avisa al directorio que, si siguen rechazando por esa cláusula, la reaseguradora deja de cubrirlos. El gerente, para no perder el premio ni el puesto, paga el siniestro de Rosa entero esa misma semana y la cláusula sale de las pólizas nuevas. Santos maneja los tiempos para que Rosa reabra este mes.",
     "Si el gerente sospecha, la auditoría se posterga y deja un informe por escrito. Al final se cierra la oficina, el teléfono no atiende más y nadie se entera de que hubo un operativo.",
   ],
+  prueba: [
+    "Medina investiga al representante: a cuántas familias les vendió la prueba, a qué club dice que las manda y adónde va la plata.",
+    "Lamponne monta la oficina de un club español que busca socios en la Argentina, con credenciales, camisetas y una cámara. Ravenna se hace pasar por la directora de captación del club, que viene a cerrar un acuerdo con representantes serios.",
+    "Primero, la directora le ofrece al representante la exclusividad de las pruebas en España, siempre que su nombre esté limpio: el club revisa a cada familia que le traen. Después, Santos, que hace del presidente del club, le avisa que hay quejas de padres de su lista y que con eso no se firma nada. El representante, para quedarse con el negocio, le devuelve la plata a Graciela y a las otras familias esa misma semana y deja de vender pruebas.",
+    "Si el representante sospecha, el acuerdo se posterga y le queda la duda. Al final se cierra la oficina, el teléfono no atiende más y el pibe no se entera nunca de que hubo un operativo.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

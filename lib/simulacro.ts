@@ -164,6 +164,19 @@ export const casos: Caso[] = [
       "Un juicio tarda años y Rosa necesita reabrir este mes.",
     ],
   },
+  {
+    id: "prueba",
+    titulo: "La prueba en España",
+    cliente: "Graciela Funes, 47 años, enfermera",
+    problema:
+      "Su hijo tiene diecisiete años y juega de nueve en las inferiores de un club de Quilmes. Un representante le cobró dos mil dólares por una prueba en un club de España: el pibe viajó, entrenó dos días en una cancha alquilada y nadie del club lo vio nunca.",
+    objetivo: "Que el representante le devuelva la plata a Graciela y deje de venderles pruebas falsas a otras familias.",
+    limites: [
+      "Graciela firmó un contrato de gestión deportiva que no promete nada.",
+      "El representante tiene fotos con jugadores de primera y los padres le creen.",
+      "El pibe no sabe que la prueba era trucha, y Graciela no quiere que se entere.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {
