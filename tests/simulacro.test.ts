@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buscarCaso, casos, contarPalabras, evaluarPlan, MAX_PLAN, MINIMO_PALABRAS, textoPalabras } from "../lib/simulacro.ts";
+import { buscarCaso, casos, contarPalabras, evaluarPlan, MAX_PLAN, MINIMO_PALABRAS, textoPalabras, queAlcanza, etiquetasDelBalance, tieneArreglo } from "../lib/simulacro.ts";
 
 const caso = casos[0];
 
@@ -289,4 +289,41 @@ test("el balance dice cuánto vale cada cosa, y la cuenta cierra", () => {
   const vacio = evaluarPlan(caso, "");
   assert.equal(vacio.falto.reduce((s, f) => s + vacio.puntos[f], 0), 100);
   assert.equal(vacio.detalle, 0);
+});
+
+test("debajo de 'faltan N' dice qué renglón alcanza, y es verdad", () => {
+  const caso = casos[0];
+  const frases = PLAN_COMPLETO.split(/(?<=[.:])\s+/);
+  // Cada etiqueta del balance tiene cómo decirse después de "alcanza con".
+  for (const e of etiquetasDelBalance()) assert.ok(tieneArreglo(e), e);
+
+  // 59: le faltan 11 y alcanzan dos de los tres renglones (18 y 14), no el de 10.
+  const r59 = evaluarPlan(caso, frases.slice(0, 4).join(" "));
+  assert.equal(r59.puntaje, 59);
+  assert.equal(queAlcanza(r59, 70), "Alcanza con un personaje creíble adelante o con una salida sin rastro.");
+
+  // Con un mínimo más alto, uno solo no alcanza: los que más valen primero.
+  assert.equal(
+    queAlcanza(r59, 95),
+    "Con uno solo no alcanza; con un personaje creíble adelante, una salida sin rastro y algo previsto por si se cae, sí.",
+  );
+  assert.equal(queAlcanza(r59, 80), "Con uno solo no alcanza; con un personaje creíble adelante y una salida sin rastro, sí.");
+
+  // Si ya llegó, o no hubo operativo, no dice nada.
+  assert.equal(queAlcanza(evaluarPlan(caso, PLAN_COMPLETO), 70), "");
+  assert.equal(queAlcanza(evaluarPlan(caso, ""), 70), "");
+
+  // Con violencia, sacarla es lo que alcanza, aunque el puntaje quede en 0 por el piso.
+  const violento = evaluarPlan(caso, `${PLAN_COMPLETO} Si no afloja lo amenazamos y le pegamos un susto.`);
+  assert.equal(queAlcanza(violento, 70), "Alcanza con sacar la violencia y las amenazas.");
+
+  // Y lo que dice es cierto: sumar el renglón nombrado llega al mínimo.
+  for (const plan of [frases.slice(0, 3).join(" "), frases.slice(0, 5).join(" "), frases.slice(0, 2).join(" ")]) {
+    const r = evaluarPlan(caso, plan);
+    if (r.veredicto === "vacio" || r.puntaje >= 70) continue;
+    const texto = queAlcanza(r, 70);
+    assert.ok(texto.length > 0, plan.slice(0, 40));
+    const nombrados = r.falto.filter((t) => texto.includes(t));
+    assert.ok(nombrados.length > 0, texto);
+  }
 });

@@ -656,6 +656,13 @@ ve qué renglón le alcanza (`puntos` y `detalle` en el `Resultado` de
 `evaluarPlan`; un test exige que la suma dé el puntaje). Los pesos ya no son
 secreto: el puntaje lo sigue decidiendo el servidor.
 
+Debajo, "Para abrir la puerta faltan 11" dice además qué alcanza: "Alcanza con
+un personaje creíble adelante o con una salida sin rastro.", "Alcanza con sacar
+la violencia y las amenazas." o, si uno solo no llega, "Con uno solo no
+alcanza; con … y …, sí." (`queAlcanza` en `lib/simulacro.ts`, con la misma
+cuenta del balance y el piso de 0; una pena nueva lleva su frase en `ARREGLO`,
+lo exige el test).
+
 Si el plan pasó el caso (70 o más en ese intento), el desenlace trae cerrado
 "ver cómo lo armaría Santos": otro operativo posible para ese caso, escrito acá
 (`lib/modelos.ts`). Sólo a quien ya pasó, para que no regale la puerta, y sin

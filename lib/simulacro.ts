@@ -293,6 +293,83 @@ export function textoPalabras(palabras: number): string {
   return `${cuenta}; ${faltan === 1 ? "falta una" : `faltan ${faltan}`} para que sea un operativo`;
 }
 
+/**
+ * Cómo se dice, después de "alcanza con", cada renglón del balance: lo que le
+ * faltó se suma y la pena se saca. Va por etiqueta porque es lo que el
+ * navegador recibe en `falto` y `puntos`.
+ */
+const ARREGLO: Record<string, string> = {
+  "estudiar al otro antes de mover una ficha": "estudiar al otro antes de mover una ficha",
+  "un personaje creíble adelante": "un personaje creíble adelante",
+  "el mundo falso armado": "el mundo falso armado",
+  "un orden con tiempos": "un orden con tiempos",
+  "cada uno con lo suyo": "que cada uno tenga lo suyo",
+  "una salida sin rastro": "una salida sin rastro",
+  "algo previsto por si se cae": "algo previsto por si se cae",
+  "hay violencia o amenazas, y así no se trabaja": "sacar la violencia y las amenazas",
+  "se le habla de frente al otro, que es lo que ya falló": "no hablarle de frente al otro",
+  "se delega en la justicia o la policía, que no es un operativo": "no delegar en la justicia",
+  "el cliente queda metido adentro del operativo": "dejar al cliente afuera del operativo",
+};
+
+/** Todas las etiquetas que puede traer el balance. Para el test de `ARREGLO`. */
+export function etiquetasDelBalance(): string[] {
+  return [...SENALES, ...PENAS].map((x) => x.etiqueta);
+}
+
+/** Si cada etiqueta del balance tiene cómo decirse después de "alcanza con". */
+export function tieneArreglo(etiqueta: string): boolean {
+  return etiqueta in ARREGLO;
+}
+
+/**
+ * Debajo de "para abrir la puerta faltan 11": qué renglón de "le faltó"
+ * alcanza para llegar al mínimo. Si alcanza uno solo, los nombra a todos los
+ * que alcanzan (hasta tres, del que más vale al que menos); si no, la menor
+ * cantidad de renglones que llega, empezando por los que más valen. Usa sólo
+ * lo que el desenlace ya muestra, así la cuenta es la misma que ve la persona.
+ * Devuelve "" si no hay nada que decir.
+ */
+export function queAlcanza(
+  r: Pick<Resultado, "tuvo" | "falto" | "puntos" | "detalle" | "veredicto">,
+  minimo: number,
+): string {
+  if (r.veredicto === "vacio") return "";
+  const valor = (t: string) => r.puntos[t] ?? 0;
+  // El puntaje sin el tope de 0 y 100: con violencia puede quedar muy abajo
+  // de cero, y ahí sumar un renglón no mueve el número que se ve.
+  const bruto =
+    r.tuvo.reduce((s, t) => s + valor(t), 0) +
+    r.detalle +
+    r.falto.reduce((s, t) => s + Math.min(0, valor(t)), 0);
+  const llega = (suma: number) => Math.min(100, bruto + suma) >= minimo;
+  if (llega(0)) return "";
+
+  const opciones = r.falto
+    .filter((t) => ARREGLO[t] && valor(t) !== 0)
+    .map((t) => ({ frase: ARREGLO[t], vale: Math.abs(valor(t)) }))
+    .sort((a, b) => b.vale - a.vale);
+  if (opciones.length === 0) return "";
+
+  const solos = opciones.filter((o) => llega(o.vale)).slice(0, 3).map((o) => `con ${o.frase}`);
+  if (solos.length > 0) {
+    const lista = solos.length === 1 ? solos[0] : `${solos.slice(0, -1).join(", ")} o ${solos[solos.length - 1]}`;
+    return `Alcanza ${lista}.`;
+  }
+
+  const juntos: string[] = [];
+  let suma = 0;
+  for (const o of opciones) {
+    juntos.push(o.frase);
+    suma += o.vale;
+    if (llega(suma)) {
+      const lista = `${juntos.slice(0, -1).join(", ")} y ${juntos[juntos.length - 1]}`;
+      return `Con uno solo no alcanza; con ${lista}, sí.`;
+    }
+  }
+  return "";
+}
+
 const TITULOS: Record<Veredicto, string> = {
   vacio: "No hay operativo",
   "se-cae": "El operativo se cayó",

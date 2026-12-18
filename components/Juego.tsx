@@ -7,7 +7,7 @@ import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, enLetras, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
 import { modeloDe } from "@/lib/modelos";
 import { textoSigueAbierta, type EstadoPuerta } from "@/lib/puerta";
-import { casos, contarPalabras, MAX_PLAN, textoPalabras, type Resultado } from "@/lib/simulacro";
+import { casos, contarPalabras, MAX_PLAN, queAlcanza, textoPalabras, type Resultado } from "@/lib/simulacro";
 
 type Fase = "escribiendo" | "montando" | "resultado";
 
@@ -417,8 +417,8 @@ export default function Juego({ puerta }: Props) {
           {resultado.puerta && !resultado.puerta.paso && resultado.veredicto !== "vacio" && (
             <p className="falta" style={{ "--i": resultado.fases.length + 2 } as React.CSSProperties}>
               Para abrir la puerta faltan{" "}
-              <span className="num">{resultado.puerta.minimo - resultado.puerta.puntaje}</span>. Corregí el plan o
-              probá con otro caso.
+              <span className="num">{resultado.puerta.minimo - resultado.puerta.puntaje}</span>.{" "}
+              {queAlcanza(resultado, resultado.puerta.minimo) || "Corregí el plan o probá con otro caso."}
             </p>
           )}
 
