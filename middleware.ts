@@ -15,7 +15,7 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_PASE, COOKIE_SESION, leerConfig, verificarPase, verificarSesion } from "@/lib/auth";
-import { decidirPuerta } from "@/lib/puerta";
+import { decidirPuerta, rebote } from "@/lib/puerta";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -32,7 +32,9 @@ export async function middleware(req: NextRequest) {
     case "pasa":
       return NextResponse.next();
     case "redirige":
-      return NextResponse.redirect(new URL(decision.a, req.url));
+      // Al juego, con la dirección que pidió: si gana, va ahí y no a la
+      // portada (el link de un capítulo que le pasaron sigue sirviendo).
+      return NextResponse.redirect(new URL(decision.a === "/juego" ? rebote(pathname) : decision.a, req.url));
     case "rechaza":
       return NextResponse.json({ error: decision.error }, { status: 403 });
   }

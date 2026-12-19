@@ -38,3 +38,13 @@ test("cada capítulo trae su duración en segundos", () => {
     assert.ok(e.duracion >= 20 * 60 && e.duracion <= 120 * 60, `${e.id} duración rara: ${e.duracion}`);
   }
 });
+
+test("nombreDestino nombra el capítulo o el expediente, y nada si no existe", async () => {
+  const { nombreDestino } = await import("../lib/episodes.ts");
+  assert.deepEqual(nombreDestino("/expediente"), { href: "/expediente", boton: "ir al expediente", cual: "expediente" });
+  const d = nombreDestino("/ver/s01e02");
+  assert.equal(d?.boton, "ver el 1x02");
+  assert.match(d?.cual ?? "", /^1x02, \S/);
+  assert.equal(nombreDestino("/ver/s01e14"), null, "la temporada 1 tiene 13");
+  assert.equal(nombreDestino("/ver/s03e01"), null);
+});

@@ -204,3 +204,16 @@ test("los capítulos piden el juego ganado o un código que se lo saltee", async
     assert.match(d.tipo === "rechaza" ? d.error : "", /juego/, "el 403 dice por qué");
   }
 });
+
+test("el rebote al juego recuerda el capítulo o el expediente, y nada de afuera", async () => {
+  const { destinoDe, rebote } = await import("../lib/puerta.ts");
+  assert.equal(rebote("/ver/s01e05"), "/juego?a=%2Fver%2Fs01e05");
+  assert.equal(rebote("/expediente"), "/juego?a=%2Fexpediente");
+  for (const ruta of ["/", "/serie", "/ver", "/ver/s01e05/x", "/ver/1x05", "/estado", "/subir", "/cualquiera"]) {
+    assert.equal(rebote(ruta), "/juego", ruta);
+  }
+  assert.equal(destinoDe("/ver/s02e11"), "/ver/s02e11");
+  for (const a of ["https://otro.com", "//otro.com/ver/s01e01", "/ver/s01e01?x=1", "/ver/s01e01#a", "/estado", "", null, undefined, "/expediente/"]) {
+    assert.equal(destinoDe(a), null, String(a));
+  }
+});

@@ -589,6 +589,14 @@ los capítulos. Cómo funciona, de punta a punta:
 1. Alguien abre la dirección del sitio. El middleware no le ve el pase y lo
    manda a `/juego`, donde un cartel dice el trato y cuánto hay que sacar.
    No se le pide nada: ni código, ni mail, ni registro.
+   Si lo que había abierto era un capítulo o el expediente (el link que le
+   pasó alguien), el rebote lleva `?a=/ver/s01e05` y el cartel dice "Venías
+   al 1x05, …: te espera del otro lado."; al abrirse la puerta, el botón
+   ladrillo es "ver el 1x05" (con "ver los capítulos" al lado) y el ancla de
+   `/expediente#reparto-…` se conserva. Lo arma `rebote()` de
+   `lib/puerta.ts`, que sólo guarda `/ver/<id>` y `/expediente` (nada de URL
+   de afuera: sería un redirect abierto), y la página lo vuelve a validar
+   con `destinoDe()` porque la dirección la escribe cualquiera.
 2. Escribe un plan y lo manda. `/api/simulacro` lo evalúa con `evaluarPlan`.
    Si el puntaje llega al mínimo, la misma respuesta trae la cookie del pase
    y anota el puntaje en `pases.json`. El cliente recibe además un objeto

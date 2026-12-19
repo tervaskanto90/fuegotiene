@@ -116,3 +116,16 @@ export function enumerar(nombres: string[]): string {
   if (nombres.length <= 1) return nombres.join("");
   return `${nombres.slice(0, -1).join(", ")} y ${nombres[nombres.length - 1]}`;
 }
+
+/**
+ * Cómo nombrar la dirección a la que iba alguien que cayó en el juego (ya
+ * validada con destinoDe de lib/puerta.ts). `boton` es la acción exacta;
+ * `cual`, lo que va en la frase después de "al". null si el capítulo no existe.
+ */
+export function nombreDestino(ruta: string): { href: string; boton: string; cual: string } | null {
+  if (ruta === "/expediente") return { href: ruta, boton: "ir al expediente", cual: "expediente" };
+  const m = /^\/ver\/(s\d{2}e\d{2})$/.exec(ruta);
+  const e = m ? buscar(m[1]) : undefined;
+  if (!e) return null;
+  return { href: ruta, boton: `ver el ${codigo(e)}`, cual: `${codigo(e)}, ${e.titulo}` };
+}

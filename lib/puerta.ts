@@ -163,6 +163,32 @@ export const PUBLICAS: RegExp[] = [
  */
 export const SOLO_DUENO: RegExp[] = [/^\/subir$/, /^\/estado$/, /^\/api\/subir$/, /^\/api\/estado$/];
 
+// --- adónde iba quien rebotó ---
+//
+// Alguien recibe el link de un capítulo, lo abre sin pase y cae en /juego.
+// El middleware le agrega `?a=/ver/s01e05` a la dirección y, cuando gana,
+// el juego lo lleva ahí en vez de a la portada. Sólo se guardan direcciones
+// que existen en el sitio y pasan por el juego: nada de URL de afuera (un
+// `?a=https://…` sería un redirect abierto) ni pantallas del dueño.
+
+const DESTINOS: RegExp[] = [/^\/ver\/s\d{2}e\d{2}$/, /^\/expediente$/];
+
+/**
+ * La dirección que vale la pena recordar, o null. Se usa dos veces: el
+ * middleware al rebotar y la página del juego al leer `?a=`, porque lo que
+ * llega en la dirección lo escribe cualquiera.
+ */
+export function destinoDe(ruta: string | null | undefined): string | null {
+  if (typeof ruta !== "string") return null;
+  return DESTINOS.some((r) => r.test(ruta)) ? ruta : null;
+}
+
+/** Adónde manda el rebote: /juego, con `?a=` si la ruta pedida vale la pena. */
+export function rebote(ruta: string): string {
+  const destino = destinoDe(ruta);
+  return destino ? `/juego?a=${encodeURIComponent(destino)}` : "/juego";
+}
+
 /** Lo que importa de la sesión para decidir; null si no hay código detrás. */
 export type QuienLlega = { libre: boolean; dueno: boolean } | null;
 

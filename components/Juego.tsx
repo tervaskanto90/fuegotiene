@@ -23,7 +23,10 @@ type Puerta = {
 };
 type Respuesta = Resultado & { puerta?: Puerta };
 
-type Props = { puerta: EstadoPuerta };
+/** Adónde iba quien cayó en el juego desde un link (nombreDestino de lib/episodes.ts). */
+type Destino = { href: string; boton: string; cual: string };
+
+type Props = { puerta: EstadoPuerta; destino?: Destino | null };
 
 /** Lo que dejó el último desenlace de un caso, para tenerlo a la vista al corregir. */
 type Repaso = { puntaje: number; vacio: boolean; falto: string[] };
@@ -44,7 +47,7 @@ const COLOR: Record<Resultado["veredicto"], string> = {
   vacio: "mal",
 };
 
-export default function Juego({ puerta }: Props) {
+export default function Juego({ puerta, destino = null }: Props) {
   const [casoId, setCasoId] = useState(casos[0].id);
   const [planes, setPlanes] = useState<Record<string, string>>({});
   const [fase, setFase] = useState<Fase>("escribiendo");
@@ -52,6 +55,14 @@ export default function Juego({ puerta }: Props) {
   // Arranca con lo que sabe el servidor y se actualiza sin recargar en cuanto
   // un operativo alcanza el puntaje.
   const [abierta, setAbierta] = useState(puerta.paso);
+  // El link al expediente puede traer un ancla (#reparto-s01e03): el 307 la
+  // conserva en /juego y se la devolvemos al destino. #lleva= es de Llevar.
+  const [ancla, setAncla] = useState("");
+  useEffect(() => {
+    const h = window.location.hash;
+    if (destino?.href === "/expediente" && /^#[a-z0-9-]+$/.test(h)) setAncla(h);
+  }, [destino]);
+  const irA = destino ? destino.href + ancla : "/";
   const [error, setError] = useState<string | null>(null);
   const [paso, setPaso] = useState(0);
   // El mejor puntaje de cada caso en este navegador. Se lee después de montar
@@ -193,13 +204,21 @@ export default function Juego({ puerta }: Props) {
             {puntajeLogrado === null
               ? "Entrás sin jugar: tu código está en la lista corta."
               : `Pasaste con ${puntajeLogrado}.`}{" "}
-            Los capítulos y el expediente están de este lado. <a href="/">ver los capítulos</a>
+            Los capítulos y el expediente están de este lado.{" "}
+            {destino ? <a href={irA}>{destino.boton}</a> : <a href="/">ver los capítulos</a>}
           </p>
         ) : (
-          <p>
-            Los 24 capítulos y el expediente se abren con un operativo que saque <b className="num">{puerta.minimo}</b> sobre{" "}
-            100 o más, en cualquiera de los {enLetras(casos.length)} casos. Sin contraseña ni registro, y con todos los intentos que quieras.
-          </p>
+          <>
+            <p>
+              Los 24 capítulos y el expediente se abren con un operativo que saque <b className="num">{puerta.minimo}</b> sobre{" "}
+              100 o más, en cualquiera de los {enLetras(casos.length)} casos. Sin contraseña ni registro, y con todos los intentos que quieras.
+            </p>
+            {destino && (
+              <p className="puerta__destino">
+                Venías al {destino.cual}: te espera del otro lado.
+              </p>
+            )}
+          </>
         )}
       </aside>
 
@@ -408,9 +427,16 @@ export default function Juego({ puerta }: Props) {
               {/* <a> y no <Link>: el router ya se había prefetcheado /
                   sin pase y serviría ese rebote de su cache. Además una carga
                   entera refresca la cabecera y le saca el candado. */}
-              <a className="boton boton--acento" href="/">
-                ver los capítulos
-              </a>
+              <div className="abrio__botones">
+                <a className="boton boton--acento" href={irA}>
+                  {destino ? destino.boton : "ver los capítulos"}
+                </a>
+                {destino && (
+                  <a className="boton" href="/">
+                    ver los capítulos
+                  </a>
+                )}
+              </div>
             </div>
           )}
 

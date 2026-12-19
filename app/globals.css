@@ -2103,6 +2103,10 @@ kbd {
 .puerta b {
   color: var(--bone);
 }
+/* Quien llegó por el link de un capítulo: adónde iba. */
+.puerta .puerta__destino {
+  margin-top: 6px;
+}
 /* Abierta va en menta, no en ladrillo: el acento de esta pantalla es el
    botón que pone en marcha el operativo, y hay uno solo por pantalla. */
 .puerta--abierta {
@@ -2125,6 +2129,11 @@ kbd {
   gap: 14px;
   align-items: center;
   justify-content: space-between;
+}
+.abrio__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .abrio p {
   margin: 0;
@@ -2878,6 +2887,9 @@ kbd {
   }
   .abrio .boton {
     justify-content: center;
+  }
+  .abrio__botones {
+    flex-direction: column;
   }
   .desenlace__pie {
     flex-wrap: wrap;
