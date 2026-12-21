@@ -2411,6 +2411,10 @@ kbd {
   content: "·";
   padding: 0 8px;
 }
+.repaso__alcanza {
+  margin: 6px 0 0;
+  color: var(--bone);
+}
 .plan__pie {
   display: flex;
   align-items: center;

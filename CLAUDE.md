@@ -679,7 +679,8 @@ saca 100.
 
 Al tocar "corregir el plan" el desenlace se va, pero lo que le faltó al último
 plan de ese caso queda debajo del texto (`.repaso`, en memoria: se pierde al
-recargar) para corregir sin tener que acordarse.
+recargar) para corregir sin tener que acordarse, con el mismo "Alcanza
+con …" de debajo del balance si la puerta seguía cerrada (`.repaso__alcanza`).
 
 **`/api/simulacro` es pública**, porque es la puerta: cualquiera que abra el
 sitio la llama sin tener nada. Por eso no puede hacer nada que cueste plata

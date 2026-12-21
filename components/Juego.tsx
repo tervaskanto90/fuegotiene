@@ -29,7 +29,7 @@ type Destino = { href: string; boton: string; cual: string };
 type Props = { puerta: EstadoPuerta; destino?: Destino | null };
 
 /** Lo que dejó el último desenlace de un caso, para tenerlo a la vista al corregir. */
-type Repaso = { puntaje: number; vacio: boolean; falto: string[] };
+type Repaso = { puntaje: number; vacio: boolean; falto: string[]; alcanza: string };
 
 const MIENTRAS = [
   "Medina sale a averiguar quién es el otro…",
@@ -138,7 +138,12 @@ export default function Juego({ puerta, destino = null }: Props) {
       if (!res.ok) throw new Error(d.error ?? `El sitio respondió ${res.status}.`);
       const r = d as Respuesta;
       setResultado(r);
-      setRepasos((p) => ({ ...p, [casoId]: { puntaje: r.puntaje, vacio: r.veredicto === "vacio", falto: r.falto } }));
+      // "Alcanza con …" sólo si la puerta seguía cerrada, igual que debajo del balance.
+      const alcanza = r.puerta && !r.puerta.paso ? queAlcanza(r, r.puerta.minimo) : "";
+      setRepasos((p) => ({
+        ...p,
+        [casoId]: { puntaje: r.puntaje, vacio: r.veredicto === "vacio", falto: r.falto, alcanza },
+      }));
       if (r.veredicto !== "vacio") {
         // Se relee por si otra pestaña anotó algo mientras tanto.
         const antes = leerMejores();
@@ -324,6 +329,7 @@ export default function Juego({ puerta, destino = null }: Props) {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
+              {repaso.alcanza && <p className="repaso__alcanza">{repaso.alcanza}</p>}
             </aside>
           )}
           <div className="plan__pie">
