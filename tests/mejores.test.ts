@@ -44,7 +44,8 @@ test("otro caso salta al siguiente que todavía no pasaste", () => {
 test("enLetras: chicos en letras, grandes en cifras", () => {
   assert.equal(enLetras(7), "siete");
   assert.equal(enLetras(1), "uno");
-  assert.equal(enLetras(12), "12");
+  assert.equal(enLetras(11), "once");
+  assert.equal(enLetras(13), "13");
 });
 
 test("la cuenta de casos jugados y pasados", () => {

@@ -177,6 +177,19 @@ export const casos: Caso[] = [
       "El pibe no sabe que la prueba era trucha, y Graciela no quiere que se entere.",
     ],
   },
+  {
+    id: "cancion",
+    titulo: "La chacarera robada",
+    cliente: "Norma Ledesma, 63 años, maestra jubilada",
+    problema:
+      "En 1987 escribió una chacarera para los actos de la escuela de Tandil donde daba clases. Este verano la escuchó en la radio: un cantante famoso la grabó con otro título, la firma como propia y es la canción del año. Cuando ella le escribió, la productora le contestó que lo iban a tomar como acoso.",
+    objetivo: "Que el cantante reconozca en público que la chacarera es de Norma y le pague los derechos.",
+    limites: [
+      "Norma nunca registró la letra: lo único que tiene es un cassette grabado en el aula.",
+      "El cantante cierra el festival de Cosquín en un mes y su productora vive de esa imagen de autor.",
+      "Norma no quiere salir en la tele ni que la conozcan por esto.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {

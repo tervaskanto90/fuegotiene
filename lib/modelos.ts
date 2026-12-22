@@ -69,6 +69,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, la directora le ofrece al representante la exclusividad de las pruebas en España, siempre que su nombre esté limpio: el club revisa a cada familia que le traen. Después, Santos, que hace del presidente del club, le avisa que hay quejas de padres de su lista y que con eso no se firma nada. El representante, para quedarse con el negocio, le devuelve la plata a Graciela y a las otras familias esa misma semana y deja de vender pruebas.",
     "Si el representante sospecha, el acuerdo se posterga y le queda la duda. Al final se cierra la oficina, el teléfono no atiende más y el pibe no se entera nunca de que hubo un operativo.",
   ],
+  cancion: [
+    "Medina averigua todo sobre el cantante: quién le escribe las canciones, cuánto factura la productora con la chacarera y a quién le teme. Lo que más le importa es su fama de autor: un escándalo de plagio antes de Cosquín le cuesta el festival.",
+    "Lamponne arma una productora de documentales con oficina, credenciales, cámaras y un micrófono de jirafa. Ravenna se hace pasar por la directora de un documental sobre la música de las escuelas de provincia y Santos hace de un coleccionista de cassettes que encontró, en una feria de Tandil, una grabación de 1987 con alumnos cantando la chacarera.",
+    "Primero, la directora le pide una entrevista al cantante para el documental. Después, frente a la cámara, le hace escuchar el cassette como un hallazgo emocionante y le pregunta quién es esa maestra. El cantante, que sabe que la grabación va a salir igual, prefiere quedar como el que la homenajea: el día de Cosquín la nombra en el escenario como la autora y la productora le firma los derechos a Norma esa misma semana.",
+    "Si el cantante sospecha, el documental se posterga y el cassette queda en manos del coleccionista, que alcanza para que dude. Al final se levanta todo, la productora desaparece y Norma no sale en ninguna pantalla.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

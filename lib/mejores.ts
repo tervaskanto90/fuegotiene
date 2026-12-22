@@ -70,9 +70,9 @@ export function cuentaCasos(ids: string[], mapa: Mejores, minimo: number) {
   return { jugados, pasados, total: ids.length };
 }
 
-const NUMEROS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
+const NUMEROS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"];
 
-/** Un número chico en letras ("siete"); de diez para arriba, en cifras. */
+/** Un número chico en letras ("siete"); de trece para arriba, en cifras. */
 export function enLetras(n: number): string {
   return NUMEROS[n] ?? String(n);
 }
