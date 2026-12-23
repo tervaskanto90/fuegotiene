@@ -343,7 +343,10 @@ components/Llevar.tsx     "seguir en otro lado" al pie de la portada (copia o
                           tiene pase: el 307 conserva el fragmento)
 components/Tarjeta.tsx    una tarjeta de capítulo; si está vista, dice cuándo ("visto
                           ayer", "visto el 18 nov": vistoElTexto() en lib/episodes.ts,
-                          con el `en` de ft.progreso, la última vez que se miró)
+                          con el `en` de ft.progreso, la última vez que se miró);
+                          si quedó a medias, debajo del título dice cuánto queda
+                          en vez de cuánto dura ("11 abr 2002 · quedan 39 min",
+                          metaTarjeta(), en partes que no se cortan por dentro)
 components/Arte.tsx       imagen del capítulo o trama con el número
 components/Reproductor.tsx reproductor a pantalla entera: controles propios,
                           progreso, siguiente, errores. Sin panel de ajustes.

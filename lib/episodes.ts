@@ -91,6 +91,17 @@ export function quedaTexto(visto: number, duracion: number): string {
   return min === 1 ? "queda 1 min" : `quedan ${min} min`;
 }
 
+/**
+ * Lo que dice la tarjeta debajo del título: la emisión y cuánto dura, o, si
+ * quedó a medias (`vistoHasta` > 0), cuánto queda: "11 abr 2002 · quedan 38
+ * min", lo mismo que dice el destacado. Va en partes para que el renglón se
+ * corte entre una y otra, nunca adentro.
+ */
+export function metaTarjeta(emision: string, duracion: number, vistoHasta = 0): string[] {
+  const resto = vistoHasta > 0 ? quedaTexto(vistoHasta, duracion) : "";
+  return [fechaCorta(emision), resto || duracionTexto(duracion)].filter(Boolean);
+}
+
 /** "9 h 40 min", "2 h", "45 min": para un total de varios capítulos. 0 o menos, "". */
 export function horasTexto(segundos: number): string {
   if (!Number.isFinite(segundos) || segundos <= 0) return "";

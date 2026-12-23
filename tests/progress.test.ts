@@ -166,3 +166,13 @@ test("conVistos: marca los que faltan de una temporada y conPrevios lo deshace e
   assert.deepEqual(nada.previos, {}, "con todo visto no hay nada que marcar");
   assert.deepEqual(nada.mapa, marcado);
 });
+
+test("metaTarjeta: la emisión y lo que dura, o lo que queda si quedó a medias", async () => {
+  const { metaTarjeta } = await import("../lib/episodes.ts");
+  assert.deepEqual(metaTarjeta("2002-04-11", 2940), ["11 abr 2002", "49 min"]);
+  assert.deepEqual(metaTarjeta("2002-04-11", 2940, 600), ["11 abr 2002", "quedan 39 min"]);
+  assert.deepEqual(metaTarjeta("2002-04-11", 2940, 2900), ["11 abr 2002", "queda 1 min"]);
+  assert.deepEqual(metaTarjeta("2002-04-11", 0, 600), ["11 abr 2002"], "sin duración no inventa nada");
+  assert.deepEqual(metaTarjeta("2002-04-11", 2940, 3000), ["11 abr 2002", "49 min"], "pasado del final, la duración");
+  assert.deepEqual(metaTarjeta("", 2940), ["49 min"]);
+});

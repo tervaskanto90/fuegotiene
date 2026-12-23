@@ -559,6 +559,9 @@ main {
   color: var(--muted);
   font-size: 13px;
 }
+.tarjeta__dato {
+  white-space: nowrap; /* si "quedan 38 min" no entra, baja entero; el punto medio queda arriba */
+}
 
 /* arte: la trama diagonal con el número, hasta que haya un cuadro real */
 .arte {
