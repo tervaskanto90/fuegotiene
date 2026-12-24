@@ -75,6 +75,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, la directora le pide una entrevista al cantante para el documental. Después, frente a la cámara, le hace escuchar el cassette como un hallazgo emocionante y le pregunta quién es esa maestra. El cantante, que sabe que la grabación va a salir igual, prefiere quedar como el que la homenajea: el día de Cosquín la nombra en el escenario como la autora y la productora le firma los derechos a Norma esa misma semana.",
     "Si el cantante sospecha, el documental se posterga y el cassette queda en manos del coleccionista, que alcanza para que dude. Al final se levanta todo, la productora desaparece y Norma no sale en ninguna pantalla.",
   ],
+  consorcio: [
+    "Medina averigua todo sobre el administrador: cuántos edificios maneja, quién está detrás de la empresa de las facturas y qué es lo que más cuida. Lo que más le importa es crecer: hace años que quiere administrar torres grandes y no lo dejan entrar.",
+    "Lamponne arma la oficina de una administradora grande que compra carteras de edificios, con credenciales, carpetas con membrete y una sala de reuniones. Santos se presenta como el dueño, que busca administradores chicos para sumar a su empresa, y Ravenna hace de la auditora que revisa los números de cada edificio antes de firmar.",
+    "Primero, Santos le ofrece al administrador sumarlo a la empresa con veinte torres nuevas, siempre que sus edificios pasen la auditoría. Después, la auditora le avisa que la terraza de Almagro no cierra: o devuelve lo cobrado de más, o no hay trato. El administrador, para no perder el negocio de su vida, devuelve la plata a cada departamento como un error de facturación y deja el edificio a la semana, con la excusa de que se va a administrar torres.",
+    "Si el administrador sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y Elsa nunca queda como la que armó el lío.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

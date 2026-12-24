@@ -190,6 +190,19 @@ export const casos: Caso[] = [
       "Norma no quiere salir en la tele ni que la conozcan por esto.",
     ],
   },
+  {
+    id: "consorcio",
+    titulo: "Las expensas infladas",
+    cliente: "Elsa Quiroga, 71 años, jubilada",
+    problema:
+      "Vive hace cuarenta años en un edificio de Almagro. Las expensas se triplicaron en dos años: el administrador cobra arreglos de una terraza que nadie vio arreglar, a una empresa que sólo existe en las facturas. Cuando Elsa pidió los comprobantes en la reunión, él le dijo que si no le gustaba, se mudara.",
+    objetivo: "Que el administrador devuelva lo que cobró de más y deje la administración del edificio por su cuenta.",
+    limites: [
+      "Las facturas tienen sello y CUIT: a simple vista, están en regla.",
+      "El cuñado del administrador es del consejo de propietarios y le junta los votos en cada reunión.",
+      "Los vecinos están hartos, pero no quieren peleas en el palier: Elsa no puede quedar como la que armó el lío.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {
