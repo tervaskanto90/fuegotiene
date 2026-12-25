@@ -333,6 +333,10 @@ components/Biblioteca.tsx destacado (con "con Gimena Accardi, Jorge D'Elía y Lu
                           Al lado, "te quedan 12 h 13 min de serie": lo que falta
                           de los a medias más los que no se empezaron
                           (cuantoFalta() en lib/progress.ts, horasTexto())
+                          Con "los que me faltan" prendido, la cabeza de cada
+                          temporada dice "faltan 2 · 1 h 38 min" en vez de "13
+                          capítulos, 11 vistos" (cuentaTemporada() en
+                          lib/episodes.ts; corto: entra a 320 px)
                           Al pie de cada temporada, "marcar los 13 como vistos"
                           (o "los 10 que faltan") para quien ya la vio en otro
                           lado, con "deshacer" que repone cada posición

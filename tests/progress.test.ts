@@ -176,3 +176,14 @@ test("metaTarjeta: la emisión y lo que dura, o lo que queda si quedó a medias"
   assert.deepEqual(metaTarjeta("2002-04-11", 2940, 3000), ["11 abr 2002", "49 min"], "pasado del final, la duración");
   assert.deepEqual(metaTarjeta("", 2940), ["49 min"]);
 });
+
+test("cuentaTemporada: con el filtro dice cuántos faltan y cuánto tiempo; si no, capítulos y vistos", async () => {
+  const { cuentaTemporada } = await import("../lib/episodes.ts");
+  assert.equal(cuentaTemporada(13, 13, null, "todos"), "13 capítulos");
+  assert.equal(cuentaTemporada(13, 2, null, "todos"), "13 capítulos, 11 vistos");
+  assert.equal(cuentaTemporada(13, 12, null, "todos"), "13 capítulos, 1 visto");
+  assert.equal(cuentaTemporada(13, 2, 5880, "faltan"), "faltan 2 · 1 h 38 min");
+  assert.equal(cuentaTemporada(11, 1, 2460, "faltan"), "falta 1 · 41 min");
+  assert.equal(cuentaTemporada(13, 2, null, "faltan"), "faltan 2", "sin duración, sin tiempo");
+  assert.equal(cuentaTemporada(13, 0, 0, "faltan"), "13 capítulos, 13 vistos", "temporada completa: como siempre");
+});

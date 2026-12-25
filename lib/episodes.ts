@@ -112,6 +112,28 @@ export function horasTexto(segundos: number): string {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
+/**
+ * Lo que dice la cabeza de una temporada al lado de su nombre. Con "todos":
+ * "13 capítulos, 11 vistos". Con "los que me faltan" la grilla ya esconde lo
+ * visto, así que la cabeza dice lo que queda y cuánto tiempo es: "faltan 2 ·
+ * 1 h 38 min" (sin el tiempo si falta alguna duración). Corto a propósito: el
+ * título no se parte y tiene que entrar a 320 px al lado del salto.
+ * `faltan` se cuenta como sinVer (el 92 % ya es visto), igual que el filtro.
+ */
+export function cuentaTemporada(
+  total: number,
+  faltan: number,
+  segundos: number | null,
+  filtro: "todos" | "faltan",
+): string {
+  const vistos = total - faltan;
+  if (filtro === "faltan" && faltan > 0) {
+    const tiempo = segundos ? horasTexto(segundos) : "";
+    return `${faltan === 1 ? "falta 1" : `faltan ${faltan}`}${tiempo ? ` · ${tiempo}` : ""}`;
+  }
+  return `${total} capítulos${vistos > 0 ? `, ${vistos} ${vistos === 1 ? "visto" : "vistos"}` : ""}`;
+}
+
 /** "12:41" o "1:02:03" */
 export function tiempoTexto(segundos: number): string {
   const s = Math.max(0, Math.floor(segundos));

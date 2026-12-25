@@ -4,7 +4,7 @@ import Link from "next/link";
 import Arte from "@/components/Arte";
 import { Llevar, Recibido } from "@/components/Llevar";
 import Tarjeta from "@/components/Tarjeta";
-import { codigo, duracionTexto, enumerar, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
+import { codigo, cuentaTemporada, duracionTexto, enumerar, fechaCorta, horasTexto, quedaTexto, tiempoTexto, type Episodio } from "@/lib/episodes";
 import type { Marcas } from "@/lib/marcas";
 // Sólo el tipo: el reparto entero no viaja al navegador (lo arma app/page.tsx).
 import type { ConQuien } from "@/lib/reparto";
@@ -324,11 +324,14 @@ export default function Biblioteca({ episodios, elenco = {} }: Props) {
             <h2 className="seccion__titulo seccion__titulo--linea">
               temporada {temporada}
               <span className="num">
-                {todosDeLaTemporada.length} capítulos
-                {listo && (() => {
-                  const v = todosDeLaTemporada.filter((e) => mapa[e.id]?.visto).length;
-                  return v > 0 ? `, ${v} ${v === 1 ? "visto" : "vistos"}` : "";
-                })()}
+                {listo
+                  ? cuentaTemporada(
+                      todosDeLaTemporada.length,
+                      faltanAca,
+                      filtro === "faltan" ? cuantoFalta(todosDeLaTemporada, mapa) : null,
+                      filtro,
+                    )
+                  : `${todosDeLaTemporada.length} capítulos`}
               </span>
             </h2>
             {/* En el teléfono la temporada 2 queda a casi 2000 px de scroll,
