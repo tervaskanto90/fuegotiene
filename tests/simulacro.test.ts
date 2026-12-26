@@ -100,9 +100,9 @@ test("un texto gigante no rompe nada", () => {
   assert.ok(MAX_PLAN < 10000);
 });
 
-test("los doce casos están completos y son distintos", () => {
-  assert.equal(casos.length, 12);
-  assert.equal(new Set(casos.map((c) => c.id)).size, 12);
+test("los trece casos están completos y son distintos", () => {
+  assert.equal(casos.length, 13);
+  assert.equal(new Set(casos.map((c) => c.id)).size, 13);
   for (const c of casos) {
     assert.ok(c.titulo && c.cliente.includes(","), c.id);
     assert.ok(c.problema.length > 80 && c.objetivo.length > 20, c.id);
@@ -130,6 +130,7 @@ test("la nota del operativo redondo nombra el objetivo entero, con su \"que\"", 
   assert.equal(evaluarPlan(buscarCaso("prueba")!, PLAN_COMPLETO).veredicto, "redondo");
   assert.equal(evaluarPlan(buscarCaso("cancion")!, PLAN_COMPLETO).veredicto, "redondo");
   assert.equal(evaluarPlan(buscarCaso("consorcio")!, PLAN_COMPLETO).veredicto, "redondo");
+  assert.equal(evaluarPlan(buscarCaso("kilometros")!, PLAN_COMPLETO).veredicto, "redondo");
 });
 
 test("contarPalabras", () => {

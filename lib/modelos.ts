@@ -81,6 +81,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, Santos le ofrece al administrador sumarlo a la empresa con veinte torres nuevas, siempre que sus edificios pasen la auditoría. Después, la auditora le avisa que la terraza de Almagro no cierra: o devuelve lo cobrado de más, o no hay trato. El administrador, para no perder el negocio de su vida, devuelve la plata a cada departamento como un error de facturación y deja el edificio a la semana, con la excusa de que se va a administrar torres.",
     "Si el administrador sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y Elsa nunca queda como la que armó el lío.",
   ],
+  kilometros: [
+    "Medina averigua todo sobre el dueño de la agencia: con quién trabaja, quién le baja los kilómetros y qué es lo que más cuida. Lo que más le importa es la fama: se jacta en el barrio de que nunca le vendió un auto malo a nadie, y sueña con que una automotriz le dé la concesión oficial.",
+    "Lamponne arma la oficina de una automotriz que busca concesionarios en el sur del conurbano, con credenciales, folletos con membrete y una camioneta ploteada. Santos se presenta como el gerente regional que recorre agencias chicas para elegir una, y Ravenna hace del inspector técnico que revisa cada auto del salón antes de firmar.",
+    "Primero, un conocido del dueño le presenta al gerente, que le ofrece la concesión siempre que la agencia pase la inspección. Después, el inspector le muestra que tres autos del salón tienen el tablero tocado y que la automotriz no firma con nadie que tenga un reclamo abierto. El dueño, para no perder la concesión de su vida, le devuelve la plata a Matías como un gesto comercial, firma que no va a vender más autos tocados y despide al que bajaba los kilómetros.",
+    "Si el dueño sospecha, la inspección se posterga y le queda la duda de quién más lo está mirando. Al final se levanta la oficina, la camioneta desaparece y Matías nunca aparece como el que lo denunció.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

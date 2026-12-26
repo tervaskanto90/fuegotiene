@@ -203,6 +203,19 @@ export const casos: Caso[] = [
       "Los vecinos están hartos, pero no quieren peleas en el palier: Elsa no puede quedar como la que armó el lío.",
     ],
   },
+  {
+    id: "kilometros",
+    titulo: "El auto con kilómetros de menos",
+    cliente: "Matías Correa, 24 años, repartidor",
+    problema:
+      "Juntó tres años para comprarse un auto usado y salir a repartir con aplicación. La agencia de Avellaneda le vendió uno con 60.000 kilómetros en el tablero; a los dos meses el motor se fundió y el mecánico le mostró que tenía más de 200.000. Cuando volvió a reclamar, el dueño de la agencia le señaló el boleto: \"en el estado en que se encuentra\".",
+    objetivo: "Que la agencia le devuelva la plata a Matías y deje de bajarle los kilómetros a los autos que vende.",
+    limites: [
+      "Matías firmó el boleto con esa cláusula: en los papeles, la agencia está cubierta.",
+      "El dueño desconfía de todo el mundo y sólo le vende a conocidos de conocidos.",
+      "Sin el auto Matías no trabaja: no puede esperar un juicio de dos años.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {
