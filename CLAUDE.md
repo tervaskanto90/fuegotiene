@@ -508,7 +508,11 @@ pelear con la especificidad.
   una abajo de la otra y el legajo queda fuera de la pantalla: al tocar una
   ficha, si la cabeza del legajo no se ve, la página baja hasta ella (debajo
   de la cabecera fija; sin animación con `prefers-reduced-motion`). En la
-  compu, con el legajo a la vista, no se mueve nada.
+  compu, con el legajo a la vista, no se mueve nada. Lo mismo en `/juego`:
+  los trece chips ocupan siete renglones y el caso queda abajo, así que al
+  tocar uno, si el caso no asoma, la página baja lo justo para que se vean
+  su título y el cliente (`ASOMA_CASO`, 200 px) sin perder los chips de
+  vista. "otro caso" no pasa por ahí: acomoda la lista por su cuenta.
 - **La temporada 2 queda a casi 2000 px** de scroll en la portada, debajo de
   trece tarjetas. La cabeza de la temporada 1 lleva "ir a la temporada 2", un
   ancla sin JS; el `scroll-margin-top` de `.seccion--temporada` la deja

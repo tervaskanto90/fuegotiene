@@ -31,6 +31,9 @@ type Props = { puerta: EstadoPuerta; destino?: Destino | null };
 /** Lo que dejó el último desenlace de un caso, para tenerlo a la vista al corregir. */
 type Repaso = { puntaje: number; vacio: boolean; falto: string[]; alcanza: string };
 
+/** Cuánto del caso tiene que verse después de tocar un chip: el título y el cliente. */
+const ASOMA_CASO = 200;
+
 const MIENTRAS = [
   "Medina sale a averiguar quién es el otro…",
   "Lamponne consigue el lugar y los papeles…",
@@ -78,6 +81,9 @@ export default function Juego({ puerta, destino = null }: Props) {
   const area = useRef<HTMLTextAreaElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const pestanas = useRef<(HTMLButtonElement | null)[]>([]);
+  const carpeta = useRef<HTMLDivElement>(null);
+  // Sólo después de tocar un chip: "otro caso" acomoda la lista por su cuenta.
+  const tocoChip = useRef(false);
   const router = useRouter();
 
   const caso = casos.find((c) => c.id === casoId)!;
@@ -164,6 +170,24 @@ export default function Juego({ puerta, destino = null }: Props) {
     }
   };
 
+  // En el teléfono los trece chips ocupan siete renglones y el caso queda
+  // debajo, fuera de la pantalla: tocar uno cambiaba algo que no se veía. Si
+  // el caso no asoma, la página baja lo justo para que se vean su título y el
+  // cliente, sin perder los chips de vista. En la compu no se mueve nada.
+  useEffect(() => {
+    if (!tocoChip.current || !carpeta.current) return;
+    tocoChip.current = false;
+    const caja = carpeta.current.getBoundingClientRect();
+    const cabecera = document.querySelector(".cabecera")?.getBoundingClientRect().height ?? 0;
+    const asoma = ASOMA_CASO;
+    if (caja.top >= cabecera && caja.top + asoma <= window.innerHeight) return;
+    // Lo justo, salvo que la ventana sea tan baja que eso lo deje bajo la cabecera.
+    const arriba = caja.top - cabecera - 16;
+    const corrimiento = caja.top < cabecera ? arriba : Math.min(caja.top - (window.innerHeight - asoma), arriba);
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: window.scrollY + corrimiento, behavior: quieto ? "auto" : "smooth" });
+  }, [casoId]);
+
   const elegirCaso = (id: string) => {
     setCasoId(id);
     setFase("escribiendo");
@@ -245,7 +269,10 @@ export default function Juego({ puerta, destino = null }: Props) {
               onKeyDown={(e) => moverEntreCasos(e, i)}
               className={`caso-chip${c.id === casoId ? " caso-chip--activo" : ""}`}
               style={{ "--i": i } as React.CSSProperties}
-              onClick={() => elegirCaso(c.id)}
+              onClick={() => {
+                tocoChip.current = c.id !== casoId;
+                elegirCaso(c.id);
+              }}
             >
               <span className="caso-chip__titulo">{c.titulo}</span>
               {mejor !== undefined && (
@@ -262,7 +289,7 @@ export default function Juego({ puerta, destino = null }: Props) {
       {cuenta && <p className="casos-cuenta">{cuenta}</p>}
 
       {/* div y no article: un article no puede ser tabpanel. */}
-      <div className="carpeta" key={caso.id} id="caso" role="tabpanel" aria-labelledby={`caso-${caso.id}`}>
+      <div className="carpeta" key={caso.id} ref={carpeta} id="caso" role="tabpanel" aria-labelledby={`caso-${caso.id}`}>
         <header className="carpeta__cabeza">
           <span className="carpeta__etiqueta narrow">encargo</span>
           <h2>{caso.titulo}</h2>
