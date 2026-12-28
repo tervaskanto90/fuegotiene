@@ -87,6 +87,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, un conocido del dueño le presenta al gerente, que le ofrece la concesión siempre que la agencia pase la inspección. Después, el inspector le muestra que tres autos del salón tienen el tablero tocado y que la automotriz no firma con nadie que tenga un reclamo abierto. El dueño, para no perder la concesión de su vida, le devuelve la plata a Matías como un gesto comercial, firma que no va a vender más autos tocados y despide al que bajaba los kilómetros.",
     "Si el dueño sospecha, la inspección se posterga y le queda la duda de quién más lo está mirando. Al final se levanta la oficina, la camioneta desaparece y Matías nunca aparece como el que lo denunció.",
   ],
+  egresados: [
+    "Medina averigua todo sobre el dueño de la agencia: cuántos cursos tiene vendidos para el año que viene, adónde fue la plata de quinto B y qué es lo que más cuida. Lo que más le importa es el negocio grande: hace años que quiere quedarse con los viajes de todas las escuelas de un distrito, y para eso necesita un aval que no consigue.",
+    "Lamponne arma la oficina de una cadena de hoteles de Bariloche que busca agencias para sus temporadas de egresados, con credenciales, folletos con membrete y una maqueta del hotel nuevo. Santos se presenta como el gerente comercial de la cadena, y Ravenna hace de la auditora que revisa las cuentas y los reclamos de cada agencia antes de firmar.",
+    "Primero, un conocido del dueño le presenta al gerente, que le ofrece la exclusividad del hotel para los próximos tres años siempre que la agencia pase la auditoría. Después, la auditora le avisa que hay un curso de Lanús con el viaje pago y sin hotel, y que la cadena no firma con nadie que deje pibes en tierra. El dueño, para no perder el negocio de su vida, hace el viaje de quinto B en la fecha prometida, con el hotel que la cadena le consigue, y firma que ningún curso sale sin hotel confirmado.",
+    "Si el dueño sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y los pibes vuelven de Bariloche sin que nadie les cuente que hubo un operativo.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

@@ -216,6 +216,20 @@ export const casos: Caso[] = [
       "Sin el auto Matías no trabaja: no puede esperar un juicio de dos años.",
     ],
   },
+  {
+    id: "egresados",
+    titulo: "El viaje que no sale",
+    cliente: "Los padres de quinto B, una escuela de Lanús",
+    plural: true,
+    problema:
+      "Pagaron dos años de cuotas para el viaje de egresados a Bariloche. A un mes de la salida, la agencia de Banfield avisó que el hotel \"se cayó\", que no hay fecha nueva y que la plata no se devuelve porque ya \"está invertida\". Treinta pibes esperan un viaje que no existe y el dueño ya tiene folletos para el año que viene.",
+    objetivo: "Que la agencia haga el viaje o devuelva las cuotas, y que no le pase a ningún otro curso.",
+    limites: [
+      "El contrato está lleno de excepciones y lo firmaron todos los padres.",
+      "El dueño de la agencia es amigo del intendente y lo saben en todo el barrio.",
+      "Los pibes no se pueden enterar de nada: ya bastante tienen con el susto.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {

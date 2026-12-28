@@ -100,9 +100,9 @@ test("un texto gigante no rompe nada", () => {
   assert.ok(MAX_PLAN < 10000);
 });
 
-test("los trece casos están completos y son distintos", () => {
-  assert.equal(casos.length, 13);
-  assert.equal(new Set(casos.map((c) => c.id)).size, 13);
+test("los catorce casos están completos y son distintos", () => {
+  assert.equal(casos.length, 14);
+  assert.equal(new Set(casos.map((c) => c.id)).size, 14);
   for (const c of casos) {
     assert.ok(c.titulo && c.cliente.includes(","), c.id);
     assert.ok(c.problema.length > 80 && c.objetivo.length > 20, c.id);
@@ -131,6 +131,7 @@ test("la nota del operativo redondo nombra el objetivo entero, con su \"que\"", 
   assert.equal(evaluarPlan(buscarCaso("cancion")!, PLAN_COMPLETO).veredicto, "redondo");
   assert.equal(evaluarPlan(buscarCaso("consorcio")!, PLAN_COMPLETO).veredicto, "redondo");
   assert.equal(evaluarPlan(buscarCaso("kilometros")!, PLAN_COMPLETO).veredicto, "redondo");
+  assert.equal(evaluarPlan(buscarCaso("egresados")!, PLAN_COMPLETO).veredicto, "redondo");
 });
 
 test("contarPalabras", () => {
@@ -245,7 +246,7 @@ test("los clientes en plural se conjugan en plural en todo el desenlace", () => 
   }
   // Que el recorrido haya pasado de verdad por las frases en plural.
   for (const f of ["esperan", "vuelven", "se van conformes", "vinieron"]) assert.ok(vistas.has(f), `nunca salió "${f}"`);
-  assert.deepEqual(casos.filter((c) => c.plural).map((c) => c.id).sort(), ["masters", "terreno"]);
+  assert.deepEqual(casos.filter((c) => c.plural).map((c) => c.id).sort(), ["egresados", "masters", "terreno"]);
 });
 
 test("la contingencia se reconoce también con sujeto: 'si el gerente sospecha'", () => {
