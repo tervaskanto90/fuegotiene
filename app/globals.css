@@ -1375,6 +1375,21 @@ kbd {
   .cine__titulo {
     font-size: 15px;
   }
+  /* Con un título largo ("La gargantilla de las cuatro estaciones") el flex
+     mandaba el número a un renglón propio y el título a otro, desalineados del
+     botón de volver. En el teléfono número y título corren como un solo texto,
+     en dos renglones (tres a 320 px con "El pequeño problema del gran hombre"). */
+  .cine__titulos {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.3;
+  }
+  .cine__temp {
+    margin-right: 6px;
+  }
   .cine__fecha,
   .cine__siguiente .titulo {
     display: none;

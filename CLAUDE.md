@@ -501,6 +501,11 @@ pelear con la especificidad.
   botones del costado. Con el teléfono acostado (dedo, sin hover y menos de
   500 px de alto) se esconden igual aunque la ventana mida 844: antes salían
   repetidos abajo. El alto deja afuera a las tabletas.
+- **El título arriba del video, en el teléfono**, corre como un solo texto con
+  el número ("2x03 La gargantilla de las cuatro / estaciones"), alineado con
+  "capítulos": con flex, un título largo mandaba el número a un renglón propio.
+  Dos renglones a 360 y 390 px; tres a 320 sólo con "El pequeño problema del
+  gran hombre" (tope de tres, con `line-clamp`).
 - **Muescas y barra de gestos**: el layout va con `viewportFit: "cover"` para
   que el fondo llegue al borde, y los márgenes del contenido y los controles
   del reproductor se corren con `env(safe-area-inset-*)`.
