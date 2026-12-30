@@ -48,7 +48,8 @@ test("enLetras: chicos en letras, grandes en cifras", () => {
   assert.equal(enLetras(12), "doce");
   assert.equal(enLetras(13), "trece");
   assert.equal(enLetras(14), "catorce");
-  assert.equal(enLetras(15), "15");
+  assert.equal(enLetras(15), "quince");
+  assert.equal(enLetras(16), "16");
 });
 
 test("la cuenta de casos jugados y pasados", () => {

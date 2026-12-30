@@ -230,6 +230,19 @@ export const casos: Caso[] = [
       "Los pibes no se pueden enterar de nada: ya bastante tienen con el susto.",
     ],
   },
+  {
+    id: "deposito",
+    titulo: "El depósito que no vuelve",
+    cliente: "Lucía Benítez, 23 años, estudiante de enfermería",
+    problema:
+      "Alquiló dos años un monoambiente en Caballito mientras terminaba la carrera, y lo dejó mejor de lo que lo encontró. Al devolver las llaves, el dueño le dijo que el depósito no alcanzaba para \"los arreglos\": una mancha de humedad que ya estaba y un piso que nunca se pulió. Los inquilinos anteriores cuentan lo mismo: nadie le vio nunca la plata de vuelta.",
+    objetivo: "Que el dueño le devuelva el depósito entero a Lucía y deje de quedarse con el de cada inquilino que se va.",
+    limites: [
+      "No hubo inventario firmado al entrar: es la palabra de ella contra la de él.",
+      "El dueño tiene seis departamentos en el barrio y un abogado que manda cartas documento por deporte.",
+      "Lucía vuelve a Corrientes en tres semanas a trabajar en el hospital: no se puede quedar a pelear.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {

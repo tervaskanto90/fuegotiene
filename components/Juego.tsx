@@ -170,7 +170,7 @@ export default function Juego({ puerta, destino = null }: Props) {
     }
   };
 
-  // En el teléfono los catorce chips ocupan siete renglones y el caso queda
+  // En el teléfono los quince chips ocupan ocho renglones y el caso queda
   // debajo, fuera de la pantalla: tocar uno cambiaba algo que no se veía. Si
   // el caso no asoma, la página baja lo justo para que se vean su título y el
   // cliente, sin perder los chips de vista. En la compu no se mueve nada.

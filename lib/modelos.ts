@@ -93,6 +93,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, un conocido del dueño le presenta al gerente, que le ofrece la exclusividad del hotel para los próximos tres años siempre que la agencia pase la auditoría. Después, la auditora le avisa que hay un curso de Lanús con el viaje pago y sin hotel, y que la cadena no firma con nadie que deje pibes en tierra. El dueño, para no perder el negocio de su vida, hace el viaje de quinto B en la fecha prometida, con el hotel que la cadena le consigue, y firma que ningún curso sale sin hotel confirmado.",
     "Si el dueño sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y los pibes vuelven de Bariloche sin que nadie les cuente que hubo un operativo.",
   ],
+  deposito: [
+    "Medina averigua todo sobre el dueño: cuántos departamentos tiene, a cuántos inquilinos les retuvo el depósito y qué es lo que más cuida. Lo que más le importa es vender: quiere desprenderse de los seis departamentos juntos y retirarse, y hace un año que no aparece un comprador que le pague lo que pide.",
+    "Lamponne arma la oficina de un fondo de inversión que compra departamentos chicos para alquilarles a estudiantes, con credenciales, carpetas con membrete y una sala de reuniones con vista al parque. Santos se presenta como el gerente del fondo, y Ravenna hace de la auditora que revisa cada contrato y cada reclamo de los inquilinos antes de firmar.",
+    "Primero, un conocido del dueño le presenta al gerente, que le ofrece comprarle los seis departamentos juntos siempre que pasen la auditoría. Después, la auditora le avisa que hay una inquilina de Caballito con el depósito retenido sin recibo de ningún arreglo, y que el fondo no compra nada con un reclamo abierto. El dueño, para no perder la venta de su vida, le devuelve el depósito entero a Lucía con una nota de disculpas y firma que, de ahí en más, cada depósito se devuelve contra un inventario firmado al entrar.",
+    "Si el dueño sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y Lucía se vuelve a Corrientes con su plata sin que nadie sepa que hubo un operativo.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */
