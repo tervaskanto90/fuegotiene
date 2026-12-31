@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Recibido } from "@/components/Llevar";
 import { compartir, textoCompartir, type Compartido } from "@/lib/compartir";
 import { anotarMejor, cuentaCasos, enLetras, guardarMejores, leerMejores, siguienteCaso, textoCuenta, type Mejores } from "@/lib/mejores";
@@ -122,6 +122,28 @@ export default function Juego({ puerta, destino = null }: Props) {
     const t = setInterval(() => setPaso((p) => (p + 1) % MIENTRAS.length), 1400);
     return () => clearInterval(t);
   }, [fase]);
+
+  // El área crece con el plan en vez de scrollear por dentro: en el teléfono un
+  // operativo de 150 palabras quedaba en una caja de diez renglones con su
+  // propio scroll, y para releerlo había que arrastrar adentro sin pasarse a la
+  // página. Diez renglones siguen siendo el piso (rows). Se mide con la altura
+  // en "auto", y eso achica la página un instante: se repone el scroll para que
+  // no salte. Sin JS queda la caja de siempre, con su scroll y su tirador.
+  useLayoutEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const ajustar = () => {
+      const y = window.scrollY;
+      el.style.overflowY = "hidden";
+      el.style.resize = "none";
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+      if (window.scrollY !== y) window.scrollTo(window.scrollX, y);
+    };
+    ajustar();
+    window.addEventListener("resize", ajustar);
+    return () => window.removeEventListener("resize", ajustar);
+  }, [plan, casoId, fase]);
 
   // El área y el botón desaparecen al mandar el plan: sin esto el foco cae al
   // <body> y un lector de pantalla no se entera de que llegó el desenlace.

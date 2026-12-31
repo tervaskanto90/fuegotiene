@@ -672,6 +672,12 @@ operativo", `textoPalabras` en `lib/simulacro.ts`, con el mismo
 `MINIMO_PALABRAS` que decide "vacío"): antes el piso no se veía y quien
 mandaba tres renglones gastaba el intento en un 0. No bloquea el botón.
 
+El cuadro del plan crece con el texto (diez renglones de piso) en vez de
+scrollear por dentro: en el teléfono un operativo de 150 palabras quedaba en
+una caja con su propio scroll. Lo hace un `useLayoutEffect` de `Juego.tsx`
+que mide con la altura en `auto` y repone el scroll de la página para que no
+salte; sin JS queda la caja de siempre, con su tirador.
+
 El balance del desenlace dice cuánto vale cada renglón: "+16" en lo que el
 plan tuvo, "vale 14" en lo que le faltó (lo que sumaría) y "−60" en las
 penas; si no llegó a 100, también "el detalle del plan +2", lo que sumó el
