@@ -243,6 +243,19 @@ export const casos: Caso[] = [
       "Lucía vuelve a Corrientes en tres semanas a trabajar en el hospital: no se puede quedar a pelear.",
     ],
   },
+  {
+    id: "cuadro",
+    titulo: "El cuadro de la abuela",
+    cliente: "Inés Roldán, 52 años, bibliotecaria",
+    problema:
+      "Cuando murió su mamá, un marchand de San Telmo se ofreció a tasarle las cosas de la casa \"para ayudarla\". Le dijo que el cuadro del living era una copia sin valor y se lo compró por una miseria, de favor. Tres meses después, Inés lo vio en el catálogo de un remate: firmado, auténtico y con una base cien veces más alta. No es la primera familia de luto que pasa por su local.",
+    objetivo: "Que el marchand le pague a Inés lo que el cuadro vale de verdad y deje de comprarles por monedas a las familias que acaban de perder a alguien.",
+    limites: [
+      "Inés firmó la venta: en los papeles, el cuadro es de él.",
+      "El marchand es respetado en el ambiente y la casa de remates le cree todo.",
+      "El remate es en dos semanas: después, el cuadro se va del país.",
+    ],
+  },
 ];
 
 export function buscarCaso(id: string): Caso | undefined {

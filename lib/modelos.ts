@@ -99,6 +99,12 @@ export const modelos: Record<string, string[]> = {
     "Primero, un conocido del dueño le presenta al gerente, que le ofrece comprarle los seis departamentos juntos siempre que pasen la auditoría. Después, la auditora le avisa que hay una inquilina de Caballito con el depósito retenido sin recibo de ningún arreglo, y que el fondo no compra nada con un reclamo abierto. El dueño, para no perder la venta de su vida, le devuelve el depósito entero a Lucía con una nota de disculpas y firma que, de ahí en más, cada depósito se devuelve contra un inventario firmado al entrar.",
     "Si el dueño sospecha, la auditoría se posterga y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y Lucía se vuelve a Corrientes con su plata sin que nadie sepa que hubo un operativo.",
   ],
+  cuadro: [
+    "Medina averigua todo sobre el marchand: a cuántas familias les compró en el último año, qué remates tiene anotados y qué es lo que más cuida. Lo que más le importa es entrar en el mercado de afuera: hace años que quiere venderle a un coleccionista europeo y ninguno le contesta.",
+    "Lamponne arma la oficina de una fundación suiza que compra pintura argentina para un museo nuevo, con credenciales, catálogos con membrete y una sala con tres cuadros de verdad prestados. Santos se presenta como el enviado de la fundación, y Ravenna hace de la perito que revisa el origen de cada obra antes de que el museo firme.",
+    "Primero, un conocido del marchand le presenta al enviado, que le ofrece comprar el cuadro antes del remate por el doble de la base y sumar otras obras suyas al museo. Después, la perito le avisa que la obra salió de una sucesión hace tres meses y que la fundación no compra nada sin la conformidad escrita de la familia por el precio justo. El marchand, para no perder la venta de su vida, le paga a Inés lo que el cuadro vale, consigue su firma y se compromete por escrito a tasar con un perito independiente cada compra a una familia de luto.",
+    "Si el marchand sospecha, la compra se posterga por un trámite de la aduana suiza y le queda la duda de quién más lo está mirando. Al final se cierra la oficina, el teléfono no atiende más y el cuadro sale a remate como estaba previsto, sin que nadie sepa que hubo un operativo.",
+  ],
 };
 
 /** El operativo modelo de un caso, en párrafos. Vacío si el caso no tiene. */

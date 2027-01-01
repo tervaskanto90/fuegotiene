@@ -514,7 +514,7 @@ pelear con la especificidad.
   ficha, si la cabeza del legajo no se ve, la página baja hasta ella (debajo
   de la cabecera fija; sin animación con `prefers-reduced-motion`). En la
   compu, con el legajo a la vista, no se mueve nada. Lo mismo en `/juego`:
-  los quince chips ocupan ocho renglones y el caso queda abajo, así que al
+  los dieciséis chips ocupan ocho renglones y el caso queda abajo, así que al
   tocar uno, si el caso no asoma, la página baja lo justo para que se vean
   su título y el cliente (`ASOMA_CASO`, 200 px) sin perder los chips de
   vista. "otro caso" no pasa por ahí: acomoda la lista por su cuenta.
@@ -531,7 +531,7 @@ pelear con la especificidad.
 - **Los casos del juego, en dos columnas.** Abajo de 560 px los chips van en
   una grilla de dos columnas parejas (el título puede partirse, el puntaje a
   la derecha): a lo ancho, nueve chips caían en seis a nueve renglones
-  desparejos y empujaban el caso una pantalla más abajo. Con quince casos son ocho
+  desparejos y empujaban el caso una pantalla más abajo. Con dieciséis casos son ocho
   renglones en cualquier teléfono; un caso nuevo suma medio renglón.
 - En `/juego`, "con ctrl + enter también arranca" se esconde con
   `hover: none` y `pointer: coarse`: en un teléfono no hay ctrl.
@@ -643,7 +643,7 @@ código de `CODIGOS_LIBRES`, sigue entrando sin jugar hasta que se lo saquen
 de la variable.
 
 El mínimo es 70 y se cambia con `PUNTAJE_PARA_ENTRAR` sin tocar código. Se
-puede intentar las veces que uno quiera, con cualquiera de los quince casos, y
+puede intentar las veces que uno quiera, con cualquiera de los dieciséis casos, y
 el pase se queda con el mejor puntaje: nadie pierde la entrada por volver a
 jugar y salir peor. Eso vale para la cookie y para el cartel: la cookie
 nueva lleva el mayor entre el que traía y el de este intento
@@ -657,7 +657,7 @@ como el progreso, y no decide nada. Con eso mismo, "otro caso" (al pie del
 desenlace) lleva al siguiente que ese navegador todavía no pasó
 (`siguienteCaso`), o al siguiente en orden si ya los pasó todos, y deja el
 foco en su pestaña. Debajo de los chips, una línea gris suma lo mismo
-("Pasaste 3 de los quince casos con 70 o más; quedan 12.", `textoCuenta`); no
+("Pasaste 3 de los dieciséis casos con 70 o más; quedan 13.", `textoCuenta`); no
 aparece si ese navegador todavía no jugó ninguno.
 
 Al pie del desenlace, "compartir el resultado" abre la hoja de compartir del
