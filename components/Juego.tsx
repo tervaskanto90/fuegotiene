@@ -414,8 +414,16 @@ export default function Juego({ puerta, destino = null }: Props) {
               <div className="desenlace__puntaje">
                 <span className="num">{resultado.puntaje}</span>
                 <span className="muted">/100</span>
+                {/* La marca dice dónde está la puerta: de un vistazo se ve si llegó y cuánto
+                    faltó, sin bajar hasta el balance. */}
                 <span className="desenlace__barra" aria-hidden="true">
-                  <span style={{ width: `${resultado.puntaje}%` }} />
+                  <span className="desenlace__lleno" style={{ width: `${resultado.puntaje}%` }} />
+                  <span
+                    className="desenlace__marca"
+                    style={{ left: `${resultado.puerta?.minimo ?? puerta.minimo}%` }}
+                  >
+                    <span className="num">{resultado.puerta?.minimo ?? puerta.minimo}</span>
+                  </span>
                 </span>
               </div>
             )}

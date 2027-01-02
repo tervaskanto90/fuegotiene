@@ -678,6 +678,11 @@ una caja con su propio scroll. Lo hace un `useLayoutEffect` de `Juego.tsx`
 que mide con la altura en `auto` y repone el scroll de la página para que no
 salte; sin JS queda la caja de siempre, con su tirador.
 
+La barra del puntaje, arriba del desenlace, lleva una raya con el mínimo
+(`.desenlace__marca`, con el número chico debajo): de un vistazo se ve si el
+operativo llegó a la puerta y a cuánto quedó, sin bajar hasta "faltan N". Sale
+de `puerta.minimo`, así que sigue a `PUNTAJE_PARA_ENTRAR`.
+
 El balance del desenlace dice cuánto vale cada renglón: "+16" en lo que el
 plan tuvo, "vale 14" en lo que le faltó (lo que sumaría) y "−60" en las
 penas; si no llegó a 100, también "el detalle del plan +2", lo que sumó el
